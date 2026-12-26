@@ -2,7 +2,7 @@
 
 When asked to render a Motion Design project on Google Colab:
 
-1. **Confirm Step 1.5 gate first:** Human must explicitly approve `projects/<slug>/STORYBOARD/storyboard-sheet.png` before running a full video render.
+1. **Confirm Step 1.5 gate first:** Human must explicitly approve `projects/<slug>/STORYBOARD/lookcheck/storyboard-sheet.png` before running a full video render.
 2. **Choose compute & renderer** (wrapper defaults pure HTML/CSS/SVG HyperFrames to **CPU + `-Crf 20`** to cut ~40+ MB downloads down to ~12–15 MB; GPU jobs default to **L4** with T4 fallback):
    ```powershell
    # Lane A: Pure HTML/CSS/SVG HyperFrames (CPU, crf 20; use -Fps 30 for preview, -Fps 60 for master)

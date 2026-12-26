@@ -5,9 +5,9 @@ globs: "projects/planova-launch/**"
 # Planova AI — blueprint-launch (LOCKED mode)
 
 ## Locked state
-- Mode: **blueprint-launch**, Phase 1.5 choreography, **Option B** (paste-order default) locked in `projects/planova-launch/beat-plan.md` — that file is the single source of truth for beat anchors, frame numbers and copy. Read it; never re-derive or re-measure beats.
+- Mode: **blueprint-launch**, locked in `projects/planova-launch/beat-plan-v3.md` — that file is the single source of truth for beat anchors, frame numbers and copy. Read it; never re-derive or re-measure beats.
 - Copy rule: ALL on-screen copy must be **PDF-verified** against `input/planova-deck.pdf` (via `extract_text.py` → `text-pages.json` / `text-forms.json`). Never invent or paraphrase copy; no vision — verify by extracted text only.
-- QR guardrail: end-card QR (`https://q.me-qr.com/hz7qxe2o`, decode-verified) fades in at f1650; drawn pixel-crisp from `refs/p06-qr-crop.png` module grid. Do not regenerate, recolor or re-crop the QR.
+- QR guardrail: end-card QR (`https://q.me-qr.com/hz7qxe2o`, decode-verified) appears only in the Beat 09 resolve (`28.640 s` / f1718 @ 60 fps, per `beat-plan-v3.md`); drawn pixel-crisp from the `src/qr_matrix.py` 29×29 module grid (extracted from `refs/p06-qr-crop.png`). Do not regenerate, recolor or re-crop the QR.
 - Palette: `palette.json` (v2) is locked; QR-black (#000000–#0A0A0A) and page margins were excluded from sampling — do not re-sample.
 - `VISION_UNAVAILABLE`: numeric gates only; visual confirmation goes to the Human Eye/Ear Gate. Never claim to have seen a frame.
 

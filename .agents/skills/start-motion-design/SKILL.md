@@ -18,20 +18,20 @@ any scene, script, audio cue or edit. You are a session starter, not a renderer.
   same shot — composite pre-rendered plates only (PNG/WebM) if two engines must appear together.
 - Never edit `contracts/` mid-build. `self-improve/` is append-only during normal builds.
 
-## 2. Use-Case Mode Router (Lazy-Loading Table)
+## 2. Use-Case Mode Router (Step-Gated Lazy-Loading Table)
 
-Load ONLY the row your locked mode names. Everything else stays unloaded.
+Lock ONE mode here, then load **only the active step's skills** per `workflow/workflow-3.md` (Step 1 at init; Step 2 engine/style skills at build; Step 3 audio skills at audio). Never preload Step 2/3 skills during Step 1.
 
-| Mode | Local skills | Global skills | MCPs |
+| Mode | Local skills (loaded by active step in `workflow-3.md`) | Global skills | MCPs |
 |---|---|---|---|
-| `blueprint-launch` | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `cinetic-studio`, `blueprint-kinetic-flow`, `earshot`, `real-sound` | `soundtrack` | — |
-| `general-motion` | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `cinetic-studio`, `earshot`, `real-sound` | `soundtrack` | — |
-| `svg-story` | `earshot` | `start-hyperframes` (delegate to ITS Step 0 gate immediately) | — |
-| `flat-micro` | `earshot` | `flat-motion` (or `sound-effects`) | — |
-| `remotion-react` | `earshot`, `real-sound` | `remotion-best-practices`, `remotion-markup`, `soundtrack` | — |
-| `map-flyover` | `earshot` | `remotion-best-practices`, `remotion-maps`, `soundtrack` | — |
-| `clip-edit` | `real-sound` or `earshot` | — | `concat` (+ `autoclip` only if pulling from a long source) |
-| `sfx-only` | `earshot`, `real-sound` | — | — |
+| `blueprint-launch` | Step 1: `cinetic-studio`; Step 2: `hyperframes`, `blueprint-kinetic-flow` (+ `hyperframes-cli`, `hyperframes-registry`, `media-use` on demand); Step 3: `earshot`, `real-sound` | — | — |
+| `general-motion` | Step 1: `cinetic-studio`; Step 2: `hyperframes` (+ `hyperframes-cli`, `hyperframes-registry`, `media-use` on demand); Step 3: `earshot`, `real-sound` | — | — |
+| `svg-story` | Step 3: `earshot` | `start-hyperframes` (delegate to ITS Step 0 gate immediately) | — |
+| `flat-micro` | Step 3: `earshot` | `flat-motion` (or `sound-effects`) | — |
+| `remotion-react` | Step 3: `earshot`, `real-sound` | `remotion-best-practices`, `remotion-markup` | — |
+| `map-flyover` | Step 3: `earshot`, `real-sound` | `remotion-best-practices`, `remotion-maps` | — |
+| `clip-edit` | Step 3: `real-sound` or `earshot` | — | `concat` (+ `autoclip` only if pulling from a long source) |
+| `sfx-only` | Step 3: `earshot`, `real-sound` | — | — |
 
 Local skills live in `.agents/skills/` — the only skills available in this workspace.
 - **Primary render contract & catalog**: HyperFrames (`/hyperframes` + `/hyperframes-registry`) is the primary HTML/CSS/GSAP render contract and component catalog.
@@ -100,14 +100,15 @@ between phases if context grows.
 
 - **Phase 1 — Init & Receipt:** Steps 1–4 above. Zero composition code. Wait for approval
   (proceed only if the brief explicitly says "autonomous").
-- **Phase 2 — Script & Sound Lock:** Write the edit map into `projects/<slug>/`. Generate SFX
-  with `earshot` (`kit init/render`, or peak-aimed `sfx render --dur <len> --apex <peak>` with
-  `EARSHOT_THREADS=2`); place the music bed per the `soundtrack` global skill. No rendering yet.
+- **Phase 2 — Script Lock:** Write the edit map into `projects/<slug>/`. No SFX, music bed or
+  rendering yet — SFX generation (`earshot`, `EARSHOT_THREADS=2`) and the music bed (`real-sound`)
+  happen in `workflow/workflow-3.md` Step 3.
 - **Phase 3 — Build, Preview & Automated Gates:** Author the composition inside
-  `projects/<slug>/`. Render a rough cut, then run the gates: `fx_preview.py` (new FX),
-  `tempo.py --tail 1` (pace dead spots), `tools\audit-motion.py` on the mastered mix
-  (`>= 0.4 s`; add `--source <file>` for HTML/SVG purity). Hard cap **2 fix rounds per stage**
-  — after that, escalate with raw logs and STOP.
+  `projects/<slug>/`. Render a rough cut, then run the build gates: `fx_preview.py` (new FX),
+  `tempo.py --tail 1` (pace dead spots), and `tools\audit-motion.py --source <file>` (HTML/SVG
+  purity). Hard cap **2 fix rounds per stage** — after that, escalate with raw logs and STOP.
+  Run the mastered-mix `tools\audit-motion.py` (`>= 0.4 s`) only after `workflow/workflow-3.md`
+  Step 3.
 - **Phase 4 — Master, Human Gate & Queue Log:** Master via
   `.agents\skills\real-sound\scripts\master.py` to `-14.0 LUFS` / `<= -1.0 dBTP`. Open the
   final MP4 + loudness strip for the human eye/ear gate — never auto-approve or publish. Then
