@@ -1,0 +1,298 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f8fafc;
+      font-family: "Inter", sans-serif;
+      color: #0f172a;
+    }
+    #b3-header {
+      position: absolute;
+      left: 136px;
+      top: 84px;
+    }
+    #b3-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #2a66de;
+    }
+    #b3-title {
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #151f3a;
+      margin-top: 8px;
+    }
+    #b3-sheet {
+      position: absolute;
+      left: 136px;
+      top: 220px;
+      width: 1648px;
+      height: 752px;
+      border-radius: 24px;
+      padding: 36px 40px;
+    }
+    #b3-topbar {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    #b3-input {
+      flex: 1;
+      height: 92px;
+      border-radius: 16px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      font-size: 30px;
+      font-weight: 600;
+      color: #151f3a;
+      overflow: hidden;
+    }
+    #b3-prompt-clip {
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 4px solid #2a66de;
+      padding-right: 6px;
+    }
+    #b3-btn {
+      position: relative;
+      width: 430px;
+      height: 92px;
+      border-radius: 16px;
+      background: #2a66de;
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(42, 102, 222, 0.28);
+      letter-spacing: -0.01em;
+    }
+    #b3-ripple {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 120px;
+      height: 120px;
+      margin-left: -60px;
+      margin-top: -60px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #b3-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      margin-bottom: 18px;
+    }
+    #b3-cap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(13, 131, 92, 0.10);
+      border: 1.5px solid #0d835c;
+      color: #0d835c;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    #b3-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+      height: 468px;
+    }
+    .b3-col {
+      position: relative;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      background: #f8fafc;
+      padding: 18px 16px;
+    }
+    .b3-day {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 26px;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 18px;
+    }
+    .b3-evt {
+      position: relative;
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.25;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #151f3a;
+      box-shadow: 0 4px 12px rgba(21, 31, 58, 0.05);
+    }
+    .b3-evt-auto {
+      margin-top: 24px;
+      background: #2a66de;
+      border: 1.5px solid #1e4fb5;
+      color: #ffffff;
+      box-shadow: 0 12px 24px rgba(42, 102, 222, 0.25);
+    }
+    .b3-auto-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #dbeafe;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .b3-skel {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: #151f3a;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat-03-schedule" data-start="7.12" data-duration="4.56">
+    <div class="bg-light-canvas"></div>
+    <div class="drafting-grid-light"></div>
+    <div class="studio-ticks studio-ticks-light"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+    <div id="b3-wm" class="parallax-wm parallax-wm-light" data-layout-allow-occlusion style="left:90px;top:360px;">SCHEDULE</div>
+
+    <div class="cam-rig">
+      <div id="b3-world" class="cam-world">
+        <div id="b3-header">
+          <div id="b3-eyebrow">01 // SCHEDULE CALENDAR</div>
+          <div id="b3-title">Natural-Language Input &rarr; Capacity-Aware</div>
+        </div>
+        <div class="caliper-group caliper-light" style="right:140px;top:150px;">
+          <div class="caliper-bracket" style="width:60px;"></div>
+          <span>2h FREE SLOT &middot; mode="capacity-aware"</span>
+        </div>
+
+        <div id="b3-sheet" class="sheet-light">
+          <div id="b3-topbar">
+            <div id="b3-input">
+              <div id="b3-prompt-clip">&ldquo;Study Data Structures 2h before Fri quiz&rdquo;</div>
+            </div>
+            <div id="b3-btn">
+              Auto-Smart Plotting
+              <div id="b3-ripple"></div>
+            </div>
+          </div>
+
+          <div id="b3-meta-row">
+            <div style="font-size:26px;font-weight:600;color:#475569;">AI instantly structures &amp; plots around free hours</div>
+            <div id="b3-cap-pill">&#10003; Prevents double-booking</div>
+          </div>
+
+          <div id="b3-grid">
+            <div class="b3-col">
+              <div class="b3-day">MON</div>
+              <div class="b3-evt">Lecture<br /><span style="font-size:22px;color:#475569;font-weight:600;">09:00 – 11:00</span></div>
+            </div>
+            <div class="b3-col">
+              <div class="b3-day">TUE</div>
+              <div class="b3-evt b3-evt-auto" id="b3-auto-tue" style="margin-top:90px;">
+                <span class="b3-auto-tag">AUTO-PLOTTED</span>
+                Study Block<br />14:00 – 15:00
+                <div class="shimmer-bar"><div class="shimmer-sweep" id="b3-shim-tue"></div></div>
+              </div>
+            </div>
+            <div class="b3-col">
+              <div class="b3-day">WED</div>
+              <div class="b3-evt" style="margin-top:32px;">Lab Session<br /><span style="font-size:22px;color:#475569;font-weight:600;">13:00 – 15:00</span></div>
+            </div>
+            <div class="b3-col">
+              <div class="b3-day">THU</div>
+              <div class="b3-evt b3-evt-auto" id="b3-auto-thu" style="margin-top:164px;">
+                <span class="b3-auto-tag">AUTO-PLOTTED</span>
+                Deep Review<br />16:00 – 17:00
+                <div class="shimmer-bar"><div class="shimmer-sweep" id="b3-shim-thu"></div></div>
+              </div>
+            </div>
+            <div class="b3-col">
+              <div class="b3-day">FRI</div>
+              <div class="b3-evt" style="border-color:#e34234;">Quiz: DSA<br /><span style="font-size:22px;color:#e34234;font-weight:700;">10:00 AM</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Initial macro zoom (1.85x) locked tight onto prompt input bar
+      gsap.set("#b3-prompt-clip", { clipPath: "inset(0 100% 0 0)" });
+      gsap.set("#b3-world", { scale: 1.85, x: 890, y: 350, scaleX: 1.85, transformOrigin: "50% 50%" });
+      gsap.set("#b3-wm", { x: 267 });
+      gsap.set(["#b3-auto-tue", "#b3-auto-thu"], { autoAlpha: 0, y: 34, scale: 0.94 });
+      gsap.set("#b3-cap-pill", { autoAlpha: 0, x: 20 });
+
+      // Pan right tracking typed text cleanly (local 0.06 -> 1.92s) + 0.3x watermark parallax
+      tl.to("#b3-prompt-clip", { clipPath: "inset(0 0% 0 0)", duration: 1.84, ease: "steps(38)" }, 0.06);
+      tl.to("#b3-world", { x: 148, duration: 1.86, ease: "power1.inOut" }, 0.06);
+      tl.to("#b3-wm", { x: 44, duration: 1.86, ease: "power1.inOut" }, 0.06);
+
+      // Fast whip-pan right on beat (local 2.52 -> 2.86s) directly to [Auto-Smart Plotting]
+      tl.to("#b3-world", { x: -790, y: 350, duration: 0.34, ease: "power4.inOut" }, 2.52);
+      tl.to("#b3-wm", { x: -237, duration: 0.34, ease: "power4.inOut" }, 2.52);
+      tl.to("#b3-world", { scaleX: 1.94, duration: 0.12, ease: "power2.out" }, 2.58);
+      tl.to("#b3-world", { scaleX: 1.85, duration: 0.16, ease: "power2.in" }, 2.70);
+
+      // Dead-on click + recoil at local 3.264s (global 10.384s snare transient)
+      tl.to("#b3-btn", { scale: 0.90, duration: 0.08, ease: "power3.in" }, 3.18);
+      tl.to("#b3-btn", { scale: 1.0, duration: 0.28, ease: "back.out(1.4)" }, 3.264);
+      tl.fromTo(
+        "#b3-ripple",
+        { scale: 0.4, opacity: 0.95 },
+        { scale: 3.6, opacity: 0, duration: 0.40, ease: "expo.out", immediateRender: false },
+        3.264
+      );
+
+      // Snap-zoom out to 1.0x showing full calendar as Tue/Thu AUTO-PLOTTED blocks pop in on beat
+      tl.to("#b3-world", { x: 0, y: 0, scale: 1.0, duration: 0.42, ease: "expo.out" }, 3.30);
+      tl.to("#b3-wm", { x: 0, duration: 0.42, ease: "expo.out" }, 3.30);
+
+      // Cobalt skeleton shimmer sweep across Tue/Thu AUTO-PLOTTED blocks
+      tl.to("#b3-auto-tue", { autoAlpha: 1, y: 0, scale: 1.0, duration: 0.34, ease: "back.out(1.4)" }, 3.42);
+      tl.fromTo(
+        "#b3-shim-tue",
+        { x: "-115%", opacity: 1 },
+        { x: "115%", opacity: 0.15, duration: 0.34, ease: "power2.inOut", immediateRender: false },
+        3.42
+      );
+
+      tl.to("#b3-auto-thu", { autoAlpha: 1, y: 0, scale: 1.0, duration: 0.34, ease: "back.out(1.4)" }, 3.52);
+      tl.fromTo(
+        "#b3-shim-thu",
+        { x: "-115%", opacity: 1 },
+        { x: "115%", opacity: 0.15, duration: 0.34, ease: "power2.inOut", immediateRender: false },
+        3.52
+      );
+
+      tl.to("#b3-cap-pill", { autoAlpha: 1, x: 0, duration: 0.32, ease: "back.out(1.4)" }, 3.60);
+
+      // Subtle kinetic reading-hold push into Beat 04
+      tl.to("#b3-world", { scale: 1.03, duration: 0.78, ease: "power1.in" }, 3.76);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["beat-03-schedule"] = tl;
+    })();
+  </script>
+</template>

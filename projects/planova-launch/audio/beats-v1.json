@@ -1,0 +1,2705 @@
+{
+ "source_file": "full-48k.wav (from music-source.m4a, AC/DC Back in Black intro - local demo/pitch use only)",
+ "sample_rate": 48000,
+ "slice_duration_s": 40.0,
+ "total_frames_60fps": 2400,
+ "measured_bpm": 90.5,
+ "analysis_hop_ms": 5.33,
+ "events": [
+  {
+   "id": "tick_1",
+   "t_sec": 0.512,
+   "frame_60fps": 31,
+   "band": "high",
+   "peak_norm": 0.147,
+   "confidence": "high",
+   "notes": "opening stick/hi-hat #1 (4 pulses on grid before first slam; intro may carry extra hats past #4)"
+  },
+  {
+   "id": "tick_2",
+   "t_sec": 1.179,
+   "frame_60fps": 71,
+   "band": "high",
+   "peak_norm": 0.232,
+   "confidence": "high",
+   "notes": "opening stick/hi-hat #2 (4 pulses on grid before first slam; intro may carry extra hats past #4)"
+  },
+  {
+   "id": "tick_3",
+   "t_sec": 1.861,
+   "frame_60fps": 112,
+   "band": "high",
+   "peak_norm": 0.156,
+   "confidence": "high",
+   "notes": "opening stick/hi-hat #3 (4 pulses on grid before first slam; intro may carry extra hats past #4)"
+  },
+  {
+   "id": "tick_4",
+   "t_sec": 2.517,
+   "frame_60fps": 151,
+   "band": "high",
+   "peak_norm": 0.241,
+   "confidence": "high",
+   "notes": "opening stick/hi-hat #4 (4 pulses on grid before first slam; intro may carry extra hats past #4)"
+  },
+  {
+   "id": "riff1_E",
+   "t_sec": 5.792,
+   "frame_60fps": 348,
+   "band": "lowmid",
+   "peak_norm": 1.0,
+   "confidence": "medium",
+   "notes": "curated to measured pulse grid (masked/ambiguous transient)"
+  },
+  {
+   "id": "riff1_D1",
+   "t_sec": 7.12,
+   "frame_60fps": 427,
+   "band": "lowmid",
+   "peak_norm": 0.8130000233650208,
+   "confidence": "high",
+   "notes": "measured low/mid transient"
+  },
+  {
+   "id": "riff1_D2",
+   "t_sec": 7.749,
+   "frame_60fps": 465,
+   "band": "lowmid",
+   "peak_norm": 0.8600000143051147,
+   "confidence": "high",
+   "notes": "measured low/mid transient"
+  },
+  {
+   "id": "riff1_D3",
+   "t_sec": 8.421,
+   "frame_60fps": 505,
+   "band": "lowmid",
+   "peak_norm": 0.8169999718666077,
+   "confidence": "high",
+   "notes": "measured low/mid transient"
+  },
+  {
+   "id": "riff1_A1",
+   "t_sec": 9.067,
+   "frame_60fps": 544,
+   "band": "lowmid",
+   "peak_norm": 0.8349999785423279,
+   "confidence": "high",
+   "notes": "measured low/mid transient"
+  },
+  {
+   "id": "riff1_A2",
+   "t_sec": 9.728,
+   "frame_60fps": 584,
+   "band": "lowmid",
+   "peak_norm": 0.9629999995231628,
+   "confidence": "high",
+   "notes": "measured low/mid transient"
+  },
+  {
+   "id": "riff1_A3",
+   "t_sec": 10.384,
+   "frame_60fps": 623,
+   "band": "lowmid",
+   "peak_norm": 0.5770000219345093,
+   "confidence": "high",
+   "notes": "measured low/mid transient"
+  },
+  {
+   "id": "riff2_E",
+   "t_sec": 11.685,
+   "frame_60fps": 701,
+   "band": "lowmid",
+   "peak_norm": 0.9150000214576721,
+   "confidence": "medium",
+   "notes": "curated to measured pulse grid (masked/ambiguous transient)"
+  },
+  {
+   "id": "riff2_D1",
+   "t_sec": 12.357,
+   "frame_60fps": 741,
+   "band": "lowmid",
+   "peak_norm": 0.3569999933242798,
+   "confidence": "medium",
+   "notes": "curated to measured pulse grid (masked/ambiguous transient)"
+  },
+  {
+   "id": "riff2_D2",
+   "t_sec": 13.003,
+   "frame_60fps": 780,
+   "band": "lowmid",
+   "peak_norm": 0.9800000190734863,
+   "confidence": "medium",
+   "notes": "curated to measured pulse grid (masked/ambiguous transient)"
+  },
+  {
+   "id": "riff2_D3",
+   "t_sec": 13.664,
+   "frame_60fps": 820,
+   "band": "lowmid",
+   "peak_norm": 0.8109999895095825,
+   "confidence": "medium",
+   "notes": "curated to measured pulse grid (masked/ambiguous transient)"
+  },
+  {
+   "id": "riff2_A1",
+   "t_sec": 14.315,
+   "frame_60fps": 859,
+   "band": "lowmid",
+   "peak_norm": 0.9589999914169312,
+   "confidence": "medium",
+   "notes": "curated to measured pulse grid (masked/ambiguous transient)"
+  },
+  {
+   "id": "riff2_A2",
+   "t_sec": 14.971,
+   "frame_60fps": 898,
+   "band": "lowmid",
+   "peak_norm": 0.8560000061988831,
+   "confidence": "medium",
+   "notes": "curated to measured pulse grid (masked/ambiguous transient)"
+  },
+  {
+   "id": "riff2_A3",
+   "t_sec": 15.28,
+   "frame_60fps": 917,
+   "band": "lowmid",
+   "peak_norm": 0.7160000205039978,
+   "confidence": "medium",
+   "notes": "curated to measured pulse grid (masked/ambiguous transient)"
+  },
+  {
+   "id": "vocal_drop",
+   "t_sec": 18.176,
+   "frame_60fps": 1091,
+   "band": "vocal",
+   "peak_norm": 0.9359999895095825,
+   "confidence": "high",
+   "notes": "strongest vocal-band flux peak in 15-20 s post-fill zone (Back in Black! entry). Runner-up candidates: 19.499s, 16.880s - exact vocal entry needs Human Ear confirmation"
+  },
+  {
+   "id": "recommended_cut_out",
+   "t_sec": 31.931,
+   "frame_60fps": 1916,
+   "band": "lowmid",
+   "peak_norm": 0.9229999780654907,
+   "confidence": "high",
+   "notes": "strongest low/mid onset in 28-33 s window - verify bar cleanliness by ear"
+  },
+  {
+   "id": "riff1_lick_start",
+   "t_sec": 11.029,
+   "frame_60fps": 662,
+   "band": "high",
+   "peak_norm": 0.418,
+   "confidence": "ambiguous",
+   "notes": "first high-band burst after 7th low onset (lick boundary ambiguous)"
+  },
+  {
+   "id": "riff1_lick_end",
+   "t_sec": 15.285,
+   "frame_60fps": 917,
+   "band": "high",
+   "peak_norm": 0.794,
+   "confidence": "ambiguous",
+   "notes": "heuristic end of lick cluster"
+  },
+  {
+   "id": "riff2_fill_start",
+   "t_sec": 15.285,
+   "frame_60fps": 917,
+   "band": "high",
+   "peak_norm": 0.794,
+   "confidence": "ambiguous",
+   "notes": "first high-band burst after 14th low onset (fill boundary ambiguous)"
+  }
+ ],
+ "unresolved": [],
+ "raw_onsets_first_40s": [
+  {
+   "t_sec": 0.501,
+   "frame": 30,
+   "band": "vocal",
+   "strength": 0.095
+  },
+  {
+   "t_sec": 0.512,
+   "frame": 31,
+   "band": "high",
+   "strength": 0.147
+  },
+  {
+   "t_sec": 0.523,
+   "frame": 31,
+   "band": "lowmid",
+   "strength": 0.091
+  },
+  {
+   "t_sec": 1.179,
+   "frame": 71,
+   "band": "high",
+   "strength": 0.232
+  },
+  {
+   "t_sec": 1.179,
+   "frame": 71,
+   "band": "vocal",
+   "strength": 0.195
+  },
+  {
+   "t_sec": 1.189,
+   "frame": 71,
+   "band": "lowmid",
+   "strength": 0.125
+  },
+  {
+   "t_sec": 1.845,
+   "frame": 111,
+   "band": "vocal",
+   "strength": 0.092
+  },
+  {
+   "t_sec": 1.861,
+   "frame": 112,
+   "band": "high",
+   "strength": 0.156
+  },
+  {
+   "t_sec": 1.867,
+   "frame": 112,
+   "band": "lowmid",
+   "strength": 0.089
+  },
+  {
+   "t_sec": 2.517,
+   "frame": 151,
+   "band": "high",
+   "strength": 0.241
+  },
+  {
+   "t_sec": 2.523,
+   "frame": 151,
+   "band": "lowmid",
+   "strength": 0.119
+  },
+  {
+   "t_sec": 2.523,
+   "frame": 151,
+   "band": "vocal",
+   "strength": 0.173
+  },
+  {
+   "t_sec": 3.189,
+   "frame": 191,
+   "band": "vocal",
+   "strength": 0.1
+  },
+  {
+   "t_sec": 3.195,
+   "frame": 192,
+   "band": "high",
+   "strength": 0.16
+  },
+  {
+   "t_sec": 3.205,
+   "frame": 192,
+   "band": "lowmid",
+   "strength": 0.09
+  },
+  {
+   "t_sec": 3.856,
+   "frame": 231,
+   "band": "high",
+   "strength": 0.239
+  },
+  {
+   "t_sec": 3.856,
+   "frame": 231,
+   "band": "vocal",
+   "strength": 0.203
+  },
+  {
+   "t_sec": 3.861,
+   "frame": 232,
+   "band": "lowmid",
+   "strength": 0.117
+  },
+  {
+   "t_sec": 4.501,
+   "frame": 270,
+   "band": "high",
+   "strength": 0.102
+  },
+  {
+   "t_sec": 5.157,
+   "frame": 309,
+   "band": "high",
+   "strength": 0.131
+  },
+  {
+   "t_sec": 5.792,
+   "frame": 348,
+   "band": "high",
+   "strength": 0.556
+  },
+  {
+   "t_sec": 5.792,
+   "frame": 348,
+   "band": "lowmid",
+   "strength": 1.0
+  },
+  {
+   "t_sec": 5.792,
+   "frame": 348,
+   "band": "vocal",
+   "strength": 0.615
+  },
+  {
+   "t_sec": 5.973,
+   "frame": 358,
+   "band": "lowmid",
+   "strength": 0.29
+  },
+  {
+   "t_sec": 6.021,
+   "frame": 361,
+   "band": "vocal",
+   "strength": 0.087
+  },
+  {
+   "t_sec": 6.053,
+   "frame": 363,
+   "band": "high",
+   "strength": 0.058
+  },
+  {
+   "t_sec": 6.096,
+   "frame": 366,
+   "band": "lowmid",
+   "strength": 0.195
+  },
+  {
+   "t_sec": 6.453,
+   "frame": 387,
+   "band": "high",
+   "strength": 0.815
+  },
+  {
+   "t_sec": 6.453,
+   "frame": 387,
+   "band": "vocal",
+   "strength": 0.877
+  },
+  {
+   "t_sec": 6.459,
+   "frame": 388,
+   "band": "lowmid",
+   "strength": 0.863
+  },
+  {
+   "t_sec": 6.56,
+   "frame": 394,
+   "band": "lowmid",
+   "strength": 0.119
+  },
+  {
+   "t_sec": 6.773,
+   "frame": 406,
+   "band": "vocal",
+   "strength": 0.292
+  },
+  {
+   "t_sec": 6.779,
+   "frame": 407,
+   "band": "high",
+   "strength": 0.234
+  },
+  {
+   "t_sec": 6.811,
+   "frame": 409,
+   "band": "lowmid",
+   "strength": 0.155
+  },
+  {
+   "t_sec": 6.949,
+   "frame": 417,
+   "band": "vocal",
+   "strength": 0.076
+  },
+  {
+   "t_sec": 6.976,
+   "frame": 419,
+   "band": "lowmid",
+   "strength": 0.231
+  },
+  {
+   "t_sec": 7.115,
+   "frame": 427,
+   "band": "high",
+   "strength": 0.106
+  },
+  {
+   "t_sec": 7.12,
+   "frame": 427,
+   "band": "lowmid",
+   "strength": 0.813
+  },
+  {
+   "t_sec": 7.12,
+   "frame": 427,
+   "band": "vocal",
+   "strength": 0.263
+  },
+  {
+   "t_sec": 7.328,
+   "frame": 440,
+   "band": "vocal",
+   "strength": 0.11
+  },
+  {
+   "t_sec": 7.349,
+   "frame": 441,
+   "band": "lowmid",
+   "strength": 0.141
+  },
+  {
+   "t_sec": 7.435,
+   "frame": 446,
+   "band": "high",
+   "strength": 0.048
+  },
+  {
+   "t_sec": 7.749,
+   "frame": 465,
+   "band": "high",
+   "strength": 0.809
+  },
+  {
+   "t_sec": 7.749,
+   "frame": 465,
+   "band": "lowmid",
+   "strength": 0.86
+  },
+  {
+   "t_sec": 7.749,
+   "frame": 465,
+   "band": "vocal",
+   "strength": 0.951
+  },
+  {
+   "t_sec": 8.08,
+   "frame": 485,
+   "band": "high",
+   "strength": 0.218
+  },
+  {
+   "t_sec": 8.08,
+   "frame": 485,
+   "band": "vocal",
+   "strength": 0.323
+  },
+  {
+   "t_sec": 8.123,
+   "frame": 487,
+   "band": "lowmid",
+   "strength": 0.32
+  },
+  {
+   "t_sec": 8.272,
+   "frame": 496,
+   "band": "vocal",
+   "strength": 0.131
+  },
+  {
+   "t_sec": 8.411,
+   "frame": 505,
+   "band": "high",
+   "strength": 0.255
+  },
+  {
+   "t_sec": 8.416,
+   "frame": 505,
+   "band": "vocal",
+   "strength": 0.2
+  },
+  {
+   "t_sec": 8.421,
+   "frame": 505,
+   "band": "lowmid",
+   "strength": 0.817
+  },
+  {
+   "t_sec": 8.539,
+   "frame": 512,
+   "band": "lowmid",
+   "strength": 0.168
+  },
+  {
+   "t_sec": 8.544,
+   "frame": 513,
+   "band": "vocal",
+   "strength": 0.176
+  },
+  {
+   "t_sec": 8.667,
+   "frame": 520,
+   "band": "lowmid",
+   "strength": 0.07
+  },
+  {
+   "t_sec": 8.741,
+   "frame": 524,
+   "band": "high",
+   "strength": 0.095
+  },
+  {
+   "t_sec": 9.061,
+   "frame": 544,
+   "band": "high",
+   "strength": 0.656
+  },
+  {
+   "t_sec": 9.067,
+   "frame": 544,
+   "band": "lowmid",
+   "strength": 0.835
+  },
+  {
+   "t_sec": 9.067,
+   "frame": 544,
+   "band": "vocal",
+   "strength": 0.841
+  },
+  {
+   "t_sec": 9.403,
+   "frame": 564,
+   "band": "high",
+   "strength": 0.036
+  },
+  {
+   "t_sec": 9.723,
+   "frame": 583,
+   "band": "high",
+   "strength": 0.357
+  },
+  {
+   "t_sec": 9.728,
+   "frame": 584,
+   "band": "lowmid",
+   "strength": 0.963
+  },
+  {
+   "t_sec": 9.728,
+   "frame": 584,
+   "band": "vocal",
+   "strength": 0.543
+  },
+  {
+   "t_sec": 9.963,
+   "frame": 598,
+   "band": "vocal",
+   "strength": 0.189
+  },
+  {
+   "t_sec": 10.059,
+   "frame": 604,
+   "band": "lowmid",
+   "strength": 0.084
+  },
+  {
+   "t_sec": 10.091,
+   "frame": 605,
+   "band": "vocal",
+   "strength": 0.218
+  },
+  {
+   "t_sec": 10.251,
+   "frame": 615,
+   "band": "vocal",
+   "strength": 0.156
+  },
+  {
+   "t_sec": 10.384,
+   "frame": 623,
+   "band": "high",
+   "strength": 0.612
+  },
+  {
+   "t_sec": 10.384,
+   "frame": 623,
+   "band": "lowmid",
+   "strength": 0.577
+  },
+  {
+   "t_sec": 10.384,
+   "frame": 623,
+   "band": "vocal",
+   "strength": 0.589
+  },
+  {
+   "t_sec": 10.544,
+   "frame": 633,
+   "band": "vocal",
+   "strength": 0.099
+  },
+  {
+   "t_sec": 10.709,
+   "frame": 643,
+   "band": "vocal",
+   "strength": 0.082
+  },
+  {
+   "t_sec": 10.843,
+   "frame": 651,
+   "band": "vocal",
+   "strength": 0.091
+  },
+  {
+   "t_sec": 11.029,
+   "frame": 662,
+   "band": "high",
+   "strength": 0.418
+  },
+  {
+   "t_sec": 11.035,
+   "frame": 662,
+   "band": "vocal",
+   "strength": 0.348
+  },
+  {
+   "t_sec": 11.04,
+   "frame": 662,
+   "band": "lowmid",
+   "strength": 0.798
+  },
+  {
+   "t_sec": 11.2,
+   "frame": 672,
+   "band": "vocal",
+   "strength": 0.143
+  },
+  {
+   "t_sec": 11.259,
+   "frame": 676,
+   "band": "lowmid",
+   "strength": 0.296
+  },
+  {
+   "t_sec": 11.371,
+   "frame": 682,
+   "band": "high",
+   "strength": 0.081
+  },
+  {
+   "t_sec": 11.68,
+   "frame": 701,
+   "band": "high",
+   "strength": 0.898
+  },
+  {
+   "t_sec": 11.68,
+   "frame": 701,
+   "band": "vocal",
+   "strength": 1.0
+  },
+  {
+   "t_sec": 11.685,
+   "frame": 701,
+   "band": "lowmid",
+   "strength": 0.915
+  },
+  {
+   "t_sec": 12.016,
+   "frame": 721,
+   "band": "high",
+   "strength": 0.172
+  },
+  {
+   "t_sec": 12.043,
+   "frame": 723,
+   "band": "lowmid",
+   "strength": 0.122
+  },
+  {
+   "t_sec": 12.048,
+   "frame": 723,
+   "band": "vocal",
+   "strength": 0.27
+  },
+  {
+   "t_sec": 12.213,
+   "frame": 733,
+   "band": "lowmid",
+   "strength": 0.226
+  },
+  {
+   "t_sec": 12.341,
+   "frame": 740,
+   "band": "vocal",
+   "strength": 0.239
+  },
+  {
+   "t_sec": 12.347,
+   "frame": 741,
+   "band": "high",
+   "strength": 0.168
+  },
+  {
+   "t_sec": 12.357,
+   "frame": 741,
+   "band": "lowmid",
+   "strength": 0.357
+  },
+  {
+   "t_sec": 12.459,
+   "frame": 748,
+   "band": "lowmid",
+   "strength": 0.132
+  },
+  {
+   "t_sec": 12.491,
+   "frame": 749,
+   "band": "vocal",
+   "strength": 0.085
+  },
+  {
+   "t_sec": 12.571,
+   "frame": 754,
+   "band": "lowmid",
+   "strength": 0.068
+  },
+  {
+   "t_sec": 12.683,
+   "frame": 761,
+   "band": "high",
+   "strength": 0.042
+  },
+  {
+   "t_sec": 12.997,
+   "frame": 780,
+   "band": "high",
+   "strength": 0.625
+  },
+  {
+   "t_sec": 12.997,
+   "frame": 780,
+   "band": "vocal",
+   "strength": 0.9
+  },
+  {
+   "t_sec": 13.003,
+   "frame": 780,
+   "band": "lowmid",
+   "strength": 0.98
+  },
+  {
+   "t_sec": 13.317,
+   "frame": 799,
+   "band": "vocal",
+   "strength": 0.279
+  },
+  {
+   "t_sec": 13.339,
+   "frame": 800,
+   "band": "high",
+   "strength": 0.12
+  },
+  {
+   "t_sec": 13.344,
+   "frame": 801,
+   "band": "lowmid",
+   "strength": 0.236
+  },
+  {
+   "t_sec": 13.525,
+   "frame": 812,
+   "band": "vocal",
+   "strength": 0.119
+  },
+  {
+   "t_sec": 13.552,
+   "frame": 813,
+   "band": "lowmid",
+   "strength": 0.184
+  },
+  {
+   "t_sec": 13.659,
+   "frame": 820,
+   "band": "high",
+   "strength": 0.179
+  },
+  {
+   "t_sec": 13.664,
+   "frame": 820,
+   "band": "lowmid",
+   "strength": 0.811
+  },
+  {
+   "t_sec": 13.664,
+   "frame": 820,
+   "band": "vocal",
+   "strength": 0.204
+  },
+  {
+   "t_sec": 13.781,
+   "frame": 827,
+   "band": "lowmid",
+   "strength": 0.198
+  },
+  {
+   "t_sec": 13.851,
+   "frame": 831,
+   "band": "vocal",
+   "strength": 0.057
+  },
+  {
+   "t_sec": 13.877,
+   "frame": 833,
+   "band": "lowmid",
+   "strength": 0.072
+  },
+  {
+   "t_sec": 13.989,
+   "frame": 839,
+   "band": "high",
+   "strength": 0.058
+  },
+  {
+   "t_sec": 14.309,
+   "frame": 859,
+   "band": "vocal",
+   "strength": 0.531
+  },
+  {
+   "t_sec": 14.315,
+   "frame": 859,
+   "band": "high",
+   "strength": 0.648
+  },
+  {
+   "t_sec": 14.315,
+   "frame": 859,
+   "band": "lowmid",
+   "strength": 0.959
+  },
+  {
+   "t_sec": 14.485,
+   "frame": 869,
+   "band": "lowmid",
+   "strength": 0.804
+  },
+  {
+   "t_sec": 14.485,
+   "frame": 869,
+   "band": "vocal",
+   "strength": 0.306
+  },
+  {
+   "t_sec": 14.645,
+   "frame": 879,
+   "band": "lowmid",
+   "strength": 0.166
+  },
+  {
+   "t_sec": 14.789,
+   "frame": 887,
+   "band": "high",
+   "strength": 0.711
+  },
+  {
+   "t_sec": 14.795,
+   "frame": 888,
+   "band": "lowmid",
+   "strength": 0.78
+  },
+  {
+   "t_sec": 14.795,
+   "frame": 888,
+   "band": "vocal",
+   "strength": 0.81
+  },
+  {
+   "t_sec": 14.971,
+   "frame": 898,
+   "band": "lowmid",
+   "strength": 0.856
+  },
+  {
+   "t_sec": 14.971,
+   "frame": 898,
+   "band": "vocal",
+   "strength": 0.36
+  },
+  {
+   "t_sec": 15.28,
+   "frame": 917,
+   "band": "lowmid",
+   "strength": 0.716
+  },
+  {
+   "t_sec": 15.285,
+   "frame": 917,
+   "band": "high",
+   "strength": 0.794
+  },
+  {
+   "t_sec": 15.285,
+   "frame": 917,
+   "band": "vocal",
+   "strength": 0.656
+  },
+  {
+   "t_sec": 15.376,
+   "frame": 923,
+   "band": "lowmid",
+   "strength": 0.216
+  },
+  {
+   "t_sec": 15.472,
+   "frame": 928,
+   "band": "vocal",
+   "strength": 0.331
+  },
+  {
+   "t_sec": 15.477,
+   "frame": 929,
+   "band": "lowmid",
+   "strength": 0.849
+  },
+  {
+   "t_sec": 15.616,
+   "frame": 937,
+   "band": "lowmid",
+   "strength": 0.143
+  },
+  {
+   "t_sec": 15.765,
+   "frame": 946,
+   "band": "high",
+   "strength": 0.677
+  },
+  {
+   "t_sec": 15.765,
+   "frame": 946,
+   "band": "vocal",
+   "strength": 0.568
+  },
+  {
+   "t_sec": 15.771,
+   "frame": 946,
+   "band": "lowmid",
+   "strength": 0.43
+  },
+  {
+   "t_sec": 15.92,
+   "frame": 955,
+   "band": "lowmid",
+   "strength": 0.824
+  },
+  {
+   "t_sec": 15.92,
+   "frame": 955,
+   "band": "vocal",
+   "strength": 0.625
+  },
+  {
+   "t_sec": 16.0,
+   "frame": 960,
+   "band": "lowmid",
+   "strength": 0.186
+  },
+  {
+   "t_sec": 16.08,
+   "frame": 965,
+   "band": "lowmid",
+   "strength": 0.178
+  },
+  {
+   "t_sec": 16.235,
+   "frame": 974,
+   "band": "high",
+   "strength": 0.525
+  },
+  {
+   "t_sec": 16.235,
+   "frame": 974,
+   "band": "vocal",
+   "strength": 0.328
+  },
+  {
+   "t_sec": 16.245,
+   "frame": 975,
+   "band": "lowmid",
+   "strength": 0.449
+  },
+  {
+   "t_sec": 16.443,
+   "frame": 987,
+   "band": "lowmid",
+   "strength": 0.206
+  },
+  {
+   "t_sec": 16.453,
+   "frame": 987,
+   "band": "vocal",
+   "strength": 0.117
+  },
+  {
+   "t_sec": 16.539,
+   "frame": 992,
+   "band": "lowmid",
+   "strength": 0.186
+  },
+  {
+   "t_sec": 16.875,
+   "frame": 1012,
+   "band": "lowmid",
+   "strength": 0.652
+  },
+  {
+   "t_sec": 16.88,
+   "frame": 1013,
+   "band": "high",
+   "strength": 0.526
+  },
+  {
+   "t_sec": 16.88,
+   "frame": 1013,
+   "band": "vocal",
+   "strength": 0.71
+  },
+  {
+   "t_sec": 17.195,
+   "frame": 1032,
+   "band": "vocal",
+   "strength": 0.358
+  },
+  {
+   "t_sec": 17.2,
+   "frame": 1032,
+   "band": "high",
+   "strength": 0.259
+  },
+  {
+   "t_sec": 17.232,
+   "frame": 1034,
+   "band": "lowmid",
+   "strength": 0.109
+  },
+  {
+   "t_sec": 17.349,
+   "frame": 1041,
+   "band": "lowmid",
+   "strength": 0.139
+  },
+  {
+   "t_sec": 17.381,
+   "frame": 1043,
+   "band": "vocal",
+   "strength": 0.069
+  },
+  {
+   "t_sec": 17.531,
+   "frame": 1052,
+   "band": "high",
+   "strength": 0.222
+  },
+  {
+   "t_sec": 17.536,
+   "frame": 1052,
+   "band": "vocal",
+   "strength": 0.225
+  },
+  {
+   "t_sec": 17.541,
+   "frame": 1052,
+   "band": "lowmid",
+   "strength": 0.809
+  },
+  {
+   "t_sec": 17.755,
+   "frame": 1065,
+   "band": "vocal",
+   "strength": 0.054
+  },
+  {
+   "t_sec": 17.76,
+   "frame": 1066,
+   "band": "lowmid",
+   "strength": 0.08
+  },
+  {
+   "t_sec": 17.856,
+   "frame": 1071,
+   "band": "high",
+   "strength": 0.036
+  },
+  {
+   "t_sec": 18.176,
+   "frame": 1091,
+   "band": "lowmid",
+   "strength": 0.891
+  },
+  {
+   "t_sec": 18.176,
+   "frame": 1091,
+   "band": "vocal",
+   "strength": 0.936
+  },
+  {
+   "t_sec": 18.181,
+   "frame": 1091,
+   "band": "high",
+   "strength": 0.856
+  },
+  {
+   "t_sec": 18.496,
+   "frame": 1110,
+   "band": "high",
+   "strength": 0.202
+  },
+  {
+   "t_sec": 18.501,
+   "frame": 1110,
+   "band": "vocal",
+   "strength": 0.447
+  },
+  {
+   "t_sec": 18.528,
+   "frame": 1112,
+   "band": "lowmid",
+   "strength": 0.203
+  },
+  {
+   "t_sec": 18.645,
+   "frame": 1119,
+   "band": "lowmid",
+   "strength": 0.128
+  },
+  {
+   "t_sec": 18.656,
+   "frame": 1119,
+   "band": "vocal",
+   "strength": 0.165
+  },
+  {
+   "t_sec": 18.843,
+   "frame": 1131,
+   "band": "high",
+   "strength": 0.162
+  },
+  {
+   "t_sec": 18.848,
+   "frame": 1131,
+   "band": "lowmid",
+   "strength": 0.692
+  },
+  {
+   "t_sec": 18.848,
+   "frame": 1131,
+   "band": "vocal",
+   "strength": 0.163
+  },
+  {
+   "t_sec": 18.965,
+   "frame": 1138,
+   "band": "lowmid",
+   "strength": 0.201
+  },
+  {
+   "t_sec": 19.003,
+   "frame": 1140,
+   "band": "vocal",
+   "strength": 0.135
+  },
+  {
+   "t_sec": 19.173,
+   "frame": 1150,
+   "band": "high",
+   "strength": 0.041
+  },
+  {
+   "t_sec": 19.499,
+   "frame": 1170,
+   "band": "high",
+   "strength": 0.752
+  },
+  {
+   "t_sec": 19.499,
+   "frame": 1170,
+   "band": "vocal",
+   "strength": 0.874
+  },
+  {
+   "t_sec": 19.504,
+   "frame": 1170,
+   "band": "lowmid",
+   "strength": 0.956
+  },
+  {
+   "t_sec": 20.155,
+   "frame": 1209,
+   "band": "high",
+   "strength": 0.319
+  },
+  {
+   "t_sec": 20.155,
+   "frame": 1209,
+   "band": "vocal",
+   "strength": 0.56
+  },
+  {
+   "t_sec": 20.16,
+   "frame": 1210,
+   "band": "lowmid",
+   "strength": 0.988
+  },
+  {
+   "t_sec": 20.379,
+   "frame": 1223,
+   "band": "vocal",
+   "strength": 0.247
+  },
+  {
+   "t_sec": 20.475,
+   "frame": 1228,
+   "band": "high",
+   "strength": 0.157
+  },
+  {
+   "t_sec": 20.539,
+   "frame": 1232,
+   "band": "vocal",
+   "strength": 0.071
+  },
+  {
+   "t_sec": 20.816,
+   "frame": 1249,
+   "band": "high",
+   "strength": 0.96
+  },
+  {
+   "t_sec": 20.821,
+   "frame": 1249,
+   "band": "lowmid",
+   "strength": 0.581
+  },
+  {
+   "t_sec": 20.821,
+   "frame": 1249,
+   "band": "vocal",
+   "strength": 0.514
+  },
+  {
+   "t_sec": 21.093,
+   "frame": 1266,
+   "band": "vocal",
+   "strength": 0.106
+  },
+  {
+   "t_sec": 21.152,
+   "frame": 1269,
+   "band": "high",
+   "strength": 0.09
+  },
+  {
+   "t_sec": 21.28,
+   "frame": 1277,
+   "band": "vocal",
+   "strength": 0.091
+  },
+  {
+   "t_sec": 21.472,
+   "frame": 1288,
+   "band": "high",
+   "strength": 0.406
+  },
+  {
+   "t_sec": 21.477,
+   "frame": 1289,
+   "band": "vocal",
+   "strength": 0.351
+  },
+  {
+   "t_sec": 21.483,
+   "frame": 1289,
+   "band": "lowmid",
+   "strength": 0.818
+  },
+  {
+   "t_sec": 21.589,
+   "frame": 1295,
+   "band": "lowmid",
+   "strength": 0.326
+  },
+  {
+   "t_sec": 21.632,
+   "frame": 1298,
+   "band": "vocal",
+   "strength": 0.093
+  },
+  {
+   "t_sec": 21.712,
+   "frame": 1303,
+   "band": "lowmid",
+   "strength": 0.237
+  },
+  {
+   "t_sec": 21.803,
+   "frame": 1308,
+   "band": "high",
+   "strength": 0.044
+  },
+  {
+   "t_sec": 22.133,
+   "frame": 1328,
+   "band": "high",
+   "strength": 0.86
+  },
+  {
+   "t_sec": 22.133,
+   "frame": 1328,
+   "band": "vocal",
+   "strength": 0.859
+  },
+  {
+   "t_sec": 22.139,
+   "frame": 1328,
+   "band": "lowmid",
+   "strength": 0.909
+  },
+  {
+   "t_sec": 22.459,
+   "frame": 1348,
+   "band": "high",
+   "strength": 0.186
+  },
+  {
+   "t_sec": 22.459,
+   "frame": 1348,
+   "band": "vocal",
+   "strength": 0.263
+  },
+  {
+   "t_sec": 22.48,
+   "frame": 1349,
+   "band": "lowmid",
+   "strength": 0.128
+  },
+  {
+   "t_sec": 22.629,
+   "frame": 1358,
+   "band": "vocal",
+   "strength": 0.074
+  },
+  {
+   "t_sec": 22.677,
+   "frame": 1361,
+   "band": "lowmid",
+   "strength": 0.186
+  },
+  {
+   "t_sec": 22.8,
+   "frame": 1368,
+   "band": "lowmid",
+   "strength": 0.733
+  },
+  {
+   "t_sec": 22.805,
+   "frame": 1368,
+   "band": "high",
+   "strength": 0.141
+  },
+  {
+   "t_sec": 22.805,
+   "frame": 1368,
+   "band": "vocal",
+   "strength": 0.18
+  },
+  {
+   "t_sec": 22.944,
+   "frame": 1377,
+   "band": "vocal",
+   "strength": 0.066
+  },
+  {
+   "t_sec": 23.04,
+   "frame": 1382,
+   "band": "lowmid",
+   "strength": 0.125
+  },
+  {
+   "t_sec": 23.136,
+   "frame": 1388,
+   "band": "high",
+   "strength": 0.048
+  },
+  {
+   "t_sec": 23.461,
+   "frame": 1408,
+   "band": "high",
+   "strength": 1.0
+  },
+  {
+   "t_sec": 23.467,
+   "frame": 1408,
+   "band": "vocal",
+   "strength": 0.878
+  },
+  {
+   "t_sec": 23.472,
+   "frame": 1408,
+   "band": "lowmid",
+   "strength": 0.805
+  },
+  {
+   "t_sec": 23.787,
+   "frame": 1427,
+   "band": "high",
+   "strength": 0.2
+  },
+  {
+   "t_sec": 23.787,
+   "frame": 1427,
+   "band": "vocal",
+   "strength": 0.267
+  },
+  {
+   "t_sec": 23.819,
+   "frame": 1429,
+   "band": "lowmid",
+   "strength": 0.318
+  },
+  {
+   "t_sec": 23.925,
+   "frame": 1436,
+   "band": "lowmid",
+   "strength": 0.164
+  },
+  {
+   "t_sec": 24.005,
+   "frame": 1440,
+   "band": "lowmid",
+   "strength": 0.177
+  },
+  {
+   "t_sec": 24.123,
+   "frame": 1447,
+   "band": "high",
+   "strength": 0.29
+  },
+  {
+   "t_sec": 24.128,
+   "frame": 1448,
+   "band": "lowmid",
+   "strength": 0.752
+  },
+  {
+   "t_sec": 24.128,
+   "frame": 1448,
+   "band": "vocal",
+   "strength": 0.249
+  },
+  {
+   "t_sec": 24.272,
+   "frame": 1456,
+   "band": "lowmid",
+   "strength": 0.18
+  },
+  {
+   "t_sec": 24.357,
+   "frame": 1461,
+   "band": "vocal",
+   "strength": 0.054
+  },
+  {
+   "t_sec": 24.459,
+   "frame": 1468,
+   "band": "high",
+   "strength": 0.081
+  },
+  {
+   "t_sec": 24.795,
+   "frame": 1488,
+   "band": "high",
+   "strength": 0.622
+  },
+  {
+   "t_sec": 24.8,
+   "frame": 1488,
+   "band": "lowmid",
+   "strength": 0.94
+  },
+  {
+   "t_sec": 24.8,
+   "frame": 1488,
+   "band": "vocal",
+   "strength": 0.44
+  },
+  {
+   "t_sec": 24.965,
+   "frame": 1498,
+   "band": "lowmid",
+   "strength": 0.839
+  },
+  {
+   "t_sec": 24.965,
+   "frame": 1498,
+   "band": "vocal",
+   "strength": 0.19
+  },
+  {
+   "t_sec": 25.141,
+   "frame": 1508,
+   "band": "lowmid",
+   "strength": 0.167
+  },
+  {
+   "t_sec": 25.269,
+   "frame": 1516,
+   "band": "high",
+   "strength": 0.691
+  },
+  {
+   "t_sec": 25.269,
+   "frame": 1516,
+   "band": "vocal",
+   "strength": 0.524
+  },
+  {
+   "t_sec": 25.275,
+   "frame": 1516,
+   "band": "lowmid",
+   "strength": 0.641
+  },
+  {
+   "t_sec": 25.44,
+   "frame": 1526,
+   "band": "vocal",
+   "strength": 0.208
+  },
+  {
+   "t_sec": 25.445,
+   "frame": 1527,
+   "band": "lowmid",
+   "strength": 0.701
+  },
+  {
+   "t_sec": 25.6,
+   "frame": 1536,
+   "band": "lowmid",
+   "strength": 0.206
+  },
+  {
+   "t_sec": 25.749,
+   "frame": 1545,
+   "band": "high",
+   "strength": 0.55
+  },
+  {
+   "t_sec": 25.749,
+   "frame": 1545,
+   "band": "lowmid",
+   "strength": 0.628
+  },
+  {
+   "t_sec": 25.755,
+   "frame": 1545,
+   "band": "vocal",
+   "strength": 0.603
+  },
+  {
+   "t_sec": 25.92,
+   "frame": 1555,
+   "band": "lowmid",
+   "strength": 0.834
+  },
+  {
+   "t_sec": 25.925,
+   "frame": 1556,
+   "band": "vocal",
+   "strength": 0.215
+  },
+  {
+   "t_sec": 26.219,
+   "frame": 1573,
+   "band": "high",
+   "strength": 0.513
+  },
+  {
+   "t_sec": 26.224,
+   "frame": 1573,
+   "band": "lowmid",
+   "strength": 0.676
+  },
+  {
+   "t_sec": 26.224,
+   "frame": 1573,
+   "band": "vocal",
+   "strength": 0.495
+  },
+  {
+   "t_sec": 26.357,
+   "frame": 1581,
+   "band": "vocal",
+   "strength": 0.288
+  },
+  {
+   "t_sec": 26.363,
+   "frame": 1582,
+   "band": "lowmid",
+   "strength": 0.775
+  },
+  {
+   "t_sec": 26.507,
+   "frame": 1590,
+   "band": "vocal",
+   "strength": 0.104
+  },
+  {
+   "t_sec": 26.517,
+   "frame": 1591,
+   "band": "lowmid",
+   "strength": 0.176
+  },
+  {
+   "t_sec": 26.693,
+   "frame": 1602,
+   "band": "high",
+   "strength": 0.53
+  },
+  {
+   "t_sec": 26.693,
+   "frame": 1602,
+   "band": "vocal",
+   "strength": 0.876
+  },
+  {
+   "t_sec": 26.709,
+   "frame": 1603,
+   "band": "lowmid",
+   "strength": 0.54
+  },
+  {
+   "t_sec": 26.837,
+   "frame": 1610,
+   "band": "lowmid",
+   "strength": 0.255
+  },
+  {
+   "t_sec": 26.875,
+   "frame": 1612,
+   "band": "vocal",
+   "strength": 0.324
+  },
+  {
+   "t_sec": 26.96,
+   "frame": 1618,
+   "band": "lowmid",
+   "strength": 0.083
+  },
+  {
+   "t_sec": 27.003,
+   "frame": 1620,
+   "band": "vocal",
+   "strength": 0.116
+  },
+  {
+   "t_sec": 27.227,
+   "frame": 1634,
+   "band": "lowmid",
+   "strength": 0.13
+  },
+  {
+   "t_sec": 27.344,
+   "frame": 1641,
+   "band": "vocal",
+   "strength": 0.579
+  },
+  {
+   "t_sec": 27.349,
+   "frame": 1641,
+   "band": "high",
+   "strength": 0.536
+  },
+  {
+   "t_sec": 27.349,
+   "frame": 1641,
+   "band": "lowmid",
+   "strength": 0.901
+  },
+  {
+   "t_sec": 27.669,
+   "frame": 1660,
+   "band": "high",
+   "strength": 0.137
+  },
+  {
+   "t_sec": 27.675,
+   "frame": 1660,
+   "band": "vocal",
+   "strength": 0.312
+  },
+  {
+   "t_sec": 27.707,
+   "frame": 1662,
+   "band": "lowmid",
+   "strength": 0.094
+  },
+  {
+   "t_sec": 27.792,
+   "frame": 1668,
+   "band": "vocal",
+   "strength": 0.086
+  },
+  {
+   "t_sec": 27.872,
+   "frame": 1672,
+   "band": "lowmid",
+   "strength": 0.173
+  },
+  {
+   "t_sec": 27.989,
+   "frame": 1679,
+   "band": "high",
+   "strength": 0.184
+  },
+  {
+   "t_sec": 27.995,
+   "frame": 1680,
+   "band": "lowmid",
+   "strength": 0.878
+  },
+  {
+   "t_sec": 27.995,
+   "frame": 1680,
+   "band": "vocal",
+   "strength": 0.149
+  },
+  {
+   "t_sec": 28.176,
+   "frame": 1691,
+   "band": "vocal",
+   "strength": 0.355
+  },
+  {
+   "t_sec": 28.224,
+   "frame": 1693,
+   "band": "lowmid",
+   "strength": 0.173
+  },
+  {
+   "t_sec": 28.304,
+   "frame": 1698,
+   "band": "vocal",
+   "strength": 0.335
+  },
+  {
+   "t_sec": 28.309,
+   "frame": 1699,
+   "band": "high",
+   "strength": 0.221
+  },
+  {
+   "t_sec": 28.309,
+   "frame": 1699,
+   "band": "lowmid",
+   "strength": 0.1
+  },
+  {
+   "t_sec": 28.459,
+   "frame": 1708,
+   "band": "vocal",
+   "strength": 0.348
+  },
+  {
+   "t_sec": 28.635,
+   "frame": 1718,
+   "band": "lowmid",
+   "strength": 0.849
+  },
+  {
+   "t_sec": 28.64,
+   "frame": 1718,
+   "band": "high",
+   "strength": 0.465
+  },
+  {
+   "t_sec": 28.64,
+   "frame": 1718,
+   "band": "vocal",
+   "strength": 0.818
+  },
+  {
+   "t_sec": 28.725,
+   "frame": 1724,
+   "band": "lowmid",
+   "strength": 0.176
+  },
+  {
+   "t_sec": 28.816,
+   "frame": 1729,
+   "band": "vocal",
+   "strength": 0.082
+  },
+  {
+   "t_sec": 28.976,
+   "frame": 1739,
+   "band": "high",
+   "strength": 0.243
+  },
+  {
+   "t_sec": 28.981,
+   "frame": 1739,
+   "band": "lowmid",
+   "strength": 0.215
+  },
+  {
+   "t_sec": 28.981,
+   "frame": 1739,
+   "band": "vocal",
+   "strength": 0.235
+  },
+  {
+   "t_sec": 29.072,
+   "frame": 1744,
+   "band": "lowmid",
+   "strength": 0.138
+  },
+  {
+   "t_sec": 29.211,
+   "frame": 1753,
+   "band": "lowmid",
+   "strength": 0.194
+  },
+  {
+   "t_sec": 29.312,
+   "frame": 1759,
+   "band": "lowmid",
+   "strength": 0.794
+  },
+  {
+   "t_sec": 29.339,
+   "frame": 1760,
+   "band": "high",
+   "strength": 0.096
+  },
+  {
+   "t_sec": 29.349,
+   "frame": 1761,
+   "band": "vocal",
+   "strength": 0.128
+  },
+  {
+   "t_sec": 29.445,
+   "frame": 1767,
+   "band": "lowmid",
+   "strength": 0.144
+  },
+  {
+   "t_sec": 29.499,
+   "frame": 1770,
+   "band": "vocal",
+   "strength": 0.138
+  },
+  {
+   "t_sec": 29.632,
+   "frame": 1778,
+   "band": "lowmid",
+   "strength": 0.063
+  },
+  {
+   "t_sec": 29.637,
+   "frame": 1778,
+   "band": "vocal",
+   "strength": 0.379
+  },
+  {
+   "t_sec": 29.808,
+   "frame": 1788,
+   "band": "lowmid",
+   "strength": 0.108
+  },
+  {
+   "t_sec": 29.824,
+   "frame": 1789,
+   "band": "vocal",
+   "strength": 0.277
+  },
+  {
+   "t_sec": 29.957,
+   "frame": 1797,
+   "band": "high",
+   "strength": 0.743
+  },
+  {
+   "t_sec": 29.963,
+   "frame": 1798,
+   "band": "lowmid",
+   "strength": 0.839
+  },
+  {
+   "t_sec": 29.963,
+   "frame": 1798,
+   "band": "vocal",
+   "strength": 0.778
+  },
+  {
+   "t_sec": 30.208,
+   "frame": 1812,
+   "band": "lowmid",
+   "strength": 0.09
+  },
+  {
+   "t_sec": 30.267,
+   "frame": 1816,
+   "band": "high",
+   "strength": 0.201
+  },
+  {
+   "t_sec": 30.267,
+   "frame": 1816,
+   "band": "vocal",
+   "strength": 0.363
+  },
+  {
+   "t_sec": 30.48,
+   "frame": 1829,
+   "band": "vocal",
+   "strength": 0.239
+  },
+  {
+   "t_sec": 30.624,
+   "frame": 1837,
+   "band": "lowmid",
+   "strength": 0.875
+  },
+  {
+   "t_sec": 30.629,
+   "frame": 1838,
+   "band": "vocal",
+   "strength": 0.124
+  },
+  {
+   "t_sec": 30.763,
+   "frame": 1846,
+   "band": "high",
+   "strength": 0.352
+  },
+  {
+   "t_sec": 30.784,
+   "frame": 1847,
+   "band": "lowmid",
+   "strength": 0.212
+  },
+  {
+   "t_sec": 30.805,
+   "frame": 1848,
+   "band": "vocal",
+   "strength": 0.215
+  },
+  {
+   "t_sec": 30.949,
+   "frame": 1857,
+   "band": "vocal",
+   "strength": 0.369
+  },
+  {
+   "t_sec": 31.019,
+   "frame": 1861,
+   "band": "lowmid",
+   "strength": 0.138
+  },
+  {
+   "t_sec": 31.088,
+   "frame": 1865,
+   "band": "vocal",
+   "strength": 0.132
+  },
+  {
+   "t_sec": 31.275,
+   "frame": 1876,
+   "band": "high",
+   "strength": 0.739
+  },
+  {
+   "t_sec": 31.275,
+   "frame": 1876,
+   "band": "vocal",
+   "strength": 0.609
+  },
+  {
+   "t_sec": 31.28,
+   "frame": 1877,
+   "band": "lowmid",
+   "strength": 0.533
+  },
+  {
+   "t_sec": 31.392,
+   "frame": 1884,
+   "band": "vocal",
+   "strength": 0.155
+  },
+  {
+   "t_sec": 31.611,
+   "frame": 1897,
+   "band": "lowmid",
+   "strength": 0.089
+  },
+  {
+   "t_sec": 31.621,
+   "frame": 1897,
+   "band": "vocal",
+   "strength": 0.226
+  },
+  {
+   "t_sec": 31.685,
+   "frame": 1901,
+   "band": "high",
+   "strength": 0.295
+  },
+  {
+   "t_sec": 31.781,
+   "frame": 1907,
+   "band": "lowmid",
+   "strength": 0.135
+  },
+  {
+   "t_sec": 31.787,
+   "frame": 1907,
+   "band": "vocal",
+   "strength": 0.419
+  },
+  {
+   "t_sec": 31.931,
+   "frame": 1916,
+   "band": "lowmid",
+   "strength": 0.923
+  },
+  {
+   "t_sec": 31.931,
+   "frame": 1916,
+   "band": "vocal",
+   "strength": 0.2
+  },
+  {
+   "t_sec": 31.963,
+   "frame": 1918,
+   "band": "high",
+   "strength": 0.112
+  },
+  {
+   "t_sec": 32.021,
+   "frame": 1921,
+   "band": "lowmid",
+   "strength": 0.336
+  },
+  {
+   "t_sec": 32.117,
+   "frame": 1927,
+   "band": "vocal",
+   "strength": 0.066
+  },
+  {
+   "t_sec": 32.144,
+   "frame": 1929,
+   "band": "lowmid",
+   "strength": 0.253
+  },
+  {
+   "t_sec": 32.229,
+   "frame": 1934,
+   "band": "lowmid",
+   "strength": 0.159
+  },
+  {
+   "t_sec": 32.293,
+   "frame": 1938,
+   "band": "vocal",
+   "strength": 0.466
+  },
+  {
+   "t_sec": 32.299,
+   "frame": 1938,
+   "band": "high",
+   "strength": 0.298
+  },
+  {
+   "t_sec": 32.587,
+   "frame": 1955,
+   "band": "high",
+   "strength": 0.678
+  },
+  {
+   "t_sec": 32.592,
+   "frame": 1956,
+   "band": "lowmid",
+   "strength": 0.894
+  },
+  {
+   "t_sec": 32.592,
+   "frame": 1956,
+   "band": "vocal",
+   "strength": 0.782
+  },
+  {
+   "t_sec": 32.683,
+   "frame": 1961,
+   "band": "lowmid",
+   "strength": 0.125
+  },
+  {
+   "t_sec": 32.928,
+   "frame": 1976,
+   "band": "high",
+   "strength": 0.272
+  },
+  {
+   "t_sec": 32.939,
+   "frame": 1976,
+   "band": "vocal",
+   "strength": 0.326
+  },
+  {
+   "t_sec": 32.981,
+   "frame": 1979,
+   "band": "lowmid",
+   "strength": 0.173
+  },
+  {
+   "t_sec": 33.147,
+   "frame": 1989,
+   "band": "lowmid",
+   "strength": 0.163
+  },
+  {
+   "t_sec": 33.248,
+   "frame": 1995,
+   "band": "high",
+   "strength": 0.318
+  },
+  {
+   "t_sec": 33.248,
+   "frame": 1995,
+   "band": "lowmid",
+   "strength": 0.644
+  },
+  {
+   "t_sec": 33.248,
+   "frame": 1995,
+   "band": "vocal",
+   "strength": 0.294
+  },
+  {
+   "t_sec": 33.413,
+   "frame": 2005,
+   "band": "vocal",
+   "strength": 0.094
+  },
+  {
+   "t_sec": 33.573,
+   "frame": 2014,
+   "band": "vocal",
+   "strength": 0.362
+  },
+  {
+   "t_sec": 33.749,
+   "frame": 2025,
+   "band": "vocal",
+   "strength": 0.265
+  },
+  {
+   "t_sec": 33.893,
+   "frame": 2034,
+   "band": "high",
+   "strength": 0.508
+  },
+  {
+   "t_sec": 33.893,
+   "frame": 2034,
+   "band": "vocal",
+   "strength": 0.507
+  },
+  {
+   "t_sec": 33.92,
+   "frame": 2035,
+   "band": "lowmid",
+   "strength": 0.853
+  },
+  {
+   "t_sec": 34.021,
+   "frame": 2041,
+   "band": "vocal",
+   "strength": 0.098
+  },
+  {
+   "t_sec": 34.091,
+   "frame": 2045,
+   "band": "lowmid",
+   "strength": 0.252
+  },
+  {
+   "t_sec": 34.235,
+   "frame": 2054,
+   "band": "high",
+   "strength": 0.266
+  },
+  {
+   "t_sec": 34.24,
+   "frame": 2054,
+   "band": "vocal",
+   "strength": 0.386
+  },
+  {
+   "t_sec": 34.373,
+   "frame": 2062,
+   "band": "lowmid",
+   "strength": 0.219
+  },
+  {
+   "t_sec": 34.427,
+   "frame": 2066,
+   "band": "vocal",
+   "strength": 0.13
+  },
+  {
+   "t_sec": 34.565,
+   "frame": 2074,
+   "band": "high",
+   "strength": 0.261
+  },
+  {
+   "t_sec": 34.571,
+   "frame": 2074,
+   "band": "lowmid",
+   "strength": 0.83
+  },
+  {
+   "t_sec": 34.576,
+   "frame": 2075,
+   "band": "vocal",
+   "strength": 0.207
+  },
+  {
+   "t_sec": 34.651,
+   "frame": 2079,
+   "band": "lowmid",
+   "strength": 0.128
+  },
+  {
+   "t_sec": 34.741,
+   "frame": 2084,
+   "band": "vocal",
+   "strength": 0.08
+  },
+  {
+   "t_sec": 34.752,
+   "frame": 2085,
+   "band": "lowmid",
+   "strength": 0.08
+  },
+  {
+   "t_sec": 34.875,
+   "frame": 2092,
+   "band": "high",
+   "strength": 0.461
+  },
+  {
+   "t_sec": 34.875,
+   "frame": 2092,
+   "band": "vocal",
+   "strength": 0.475
+  },
+  {
+   "t_sec": 35.227,
+   "frame": 2114,
+   "band": "high",
+   "strength": 0.439
+  },
+  {
+   "t_sec": 35.227,
+   "frame": 2114,
+   "band": "lowmid",
+   "strength": 0.713
+  },
+  {
+   "t_sec": 35.227,
+   "frame": 2114,
+   "band": "vocal",
+   "strength": 0.645
+  },
+  {
+   "t_sec": 35.403,
+   "frame": 2124,
+   "band": "lowmid",
+   "strength": 0.609
+  },
+  {
+   "t_sec": 35.403,
+   "frame": 2124,
+   "band": "vocal",
+   "strength": 0.22
+  },
+  {
+   "t_sec": 35.483,
+   "frame": 2129,
+   "band": "lowmid",
+   "strength": 0.13
+  },
+  {
+   "t_sec": 35.707,
+   "frame": 2142,
+   "band": "high",
+   "strength": 0.652
+  },
+  {
+   "t_sec": 35.707,
+   "frame": 2142,
+   "band": "lowmid",
+   "strength": 0.715
+  },
+  {
+   "t_sec": 35.707,
+   "frame": 2142,
+   "band": "vocal",
+   "strength": 0.617
+  },
+  {
+   "t_sec": 35.877,
+   "frame": 2153,
+   "band": "vocal",
+   "strength": 0.257
+  },
+  {
+   "t_sec": 35.888,
+   "frame": 2153,
+   "band": "lowmid",
+   "strength": 0.817
+  },
+  {
+   "t_sec": 36.043,
+   "frame": 2163,
+   "band": "lowmid",
+   "strength": 0.145
+  },
+  {
+   "t_sec": 36.181,
+   "frame": 2171,
+   "band": "high",
+   "strength": 0.613
+  },
+  {
+   "t_sec": 36.181,
+   "frame": 2171,
+   "band": "lowmid",
+   "strength": 0.591
+  },
+  {
+   "t_sec": 36.181,
+   "frame": 2171,
+   "band": "vocal",
+   "strength": 0.684
+  },
+  {
+   "t_sec": 36.261,
+   "frame": 2176,
+   "band": "lowmid",
+   "strength": 0.224
+  },
+  {
+   "t_sec": 36.357,
+   "frame": 2181,
+   "band": "lowmid",
+   "strength": 0.796
+  },
+  {
+   "t_sec": 36.357,
+   "frame": 2181,
+   "band": "vocal",
+   "strength": 0.442
+  },
+  {
+   "t_sec": 36.501,
+   "frame": 2190,
+   "band": "vocal",
+   "strength": 0.14
+  },
+  {
+   "t_sec": 36.656,
+   "frame": 2199,
+   "band": "high",
+   "strength": 0.647
+  },
+  {
+   "t_sec": 36.656,
+   "frame": 2199,
+   "band": "vocal",
+   "strength": 0.476
+  },
+  {
+   "t_sec": 36.667,
+   "frame": 2200,
+   "band": "lowmid",
+   "strength": 0.59
+  },
+  {
+   "t_sec": 36.8,
+   "frame": 2208,
+   "band": "vocal",
+   "strength": 0.485
+  },
+  {
+   "t_sec": 36.811,
+   "frame": 2209,
+   "band": "lowmid",
+   "strength": 0.676
+  },
+  {
+   "t_sec": 36.891,
+   "frame": 2213,
+   "band": "lowmid",
+   "strength": 0.242
+  },
+  {
+   "t_sec": 36.96,
+   "frame": 2218,
+   "band": "vocal",
+   "strength": 0.162
+  },
+  {
+   "t_sec": 37.115,
+   "frame": 2227,
+   "band": "high",
+   "strength": 0.435
+  },
+  {
+   "t_sec": 37.12,
+   "frame": 2227,
+   "band": "vocal",
+   "strength": 0.429
+  },
+  {
+   "t_sec": 37.125,
+   "frame": 2228,
+   "band": "lowmid",
+   "strength": 0.608
+  },
+  {
+   "t_sec": 37.307,
+   "frame": 2238,
+   "band": "vocal",
+   "strength": 0.261
+  },
+  {
+   "t_sec": 37.333,
+   "frame": 2240,
+   "band": "lowmid",
+   "strength": 0.295
+  },
+  {
+   "t_sec": 37.472,
+   "frame": 2248,
+   "band": "lowmid",
+   "strength": 0.135
+  },
+  {
+   "t_sec": 37.472,
+   "frame": 2248,
+   "band": "vocal",
+   "strength": 0.184
+  },
+  {
+   "t_sec": 37.627,
+   "frame": 2258,
+   "band": "vocal",
+   "strength": 0.139
+  },
+  {
+   "t_sec": 37.76,
+   "frame": 2266,
+   "band": "vocal",
+   "strength": 0.713
+  },
+  {
+   "t_sec": 37.765,
+   "frame": 2266,
+   "band": "high",
+   "strength": 0.577
+  },
+  {
+   "t_sec": 37.765,
+   "frame": 2266,
+   "band": "lowmid",
+   "strength": 0.622
+  },
+  {
+   "t_sec": 38.101,
+   "frame": 2286,
+   "band": "high",
+   "strength": 0.252
+  },
+  {
+   "t_sec": 38.133,
+   "frame": 2288,
+   "band": "vocal",
+   "strength": 0.37
+  },
+  {
+   "t_sec": 38.139,
+   "frame": 2288,
+   "band": "lowmid",
+   "strength": 0.222
+  },
+  {
+   "t_sec": 38.304,
+   "frame": 2298,
+   "band": "lowmid",
+   "strength": 0.236
+  },
+  {
+   "t_sec": 38.427,
+   "frame": 2306,
+   "band": "lowmid",
+   "strength": 0.703
+  },
+  {
+   "t_sec": 38.427,
+   "frame": 2306,
+   "band": "vocal",
+   "strength": 0.335
+  },
+  {
+   "t_sec": 38.491,
+   "frame": 2309,
+   "band": "high",
+   "strength": 0.14
+  },
+  {
+   "t_sec": 38.608,
+   "frame": 2316,
+   "band": "vocal",
+   "strength": 0.072
+  },
+  {
+   "t_sec": 38.613,
+   "frame": 2317,
+   "band": "lowmid",
+   "strength": 0.154
+  },
+  {
+   "t_sec": 38.763,
+   "frame": 2326,
+   "band": "lowmid",
+   "strength": 0.116
+  },
+  {
+   "t_sec": 38.773,
+   "frame": 2326,
+   "band": "vocal",
+   "strength": 0.192
+  },
+  {
+   "t_sec": 38.779,
+   "frame": 2327,
+   "band": "high",
+   "strength": 0.22
+  },
+  {
+   "t_sec": 38.907,
+   "frame": 2334,
+   "band": "vocal",
+   "strength": 0.114
+  },
+  {
+   "t_sec": 39.072,
+   "frame": 2344,
+   "band": "high",
+   "strength": 0.57
+  },
+  {
+   "t_sec": 39.072,
+   "frame": 2344,
+   "band": "lowmid",
+   "strength": 0.902
+  },
+  {
+   "t_sec": 39.072,
+   "frame": 2344,
+   "band": "vocal",
+   "strength": 0.918
+  },
+  {
+   "t_sec": 39.397,
+   "frame": 2364,
+   "band": "high",
+   "strength": 0.253
+  },
+  {
+   "t_sec": 39.397,
+   "frame": 2364,
+   "band": "vocal",
+   "strength": 0.203
+  },
+  {
+   "t_sec": 39.408,
+   "frame": 2364,
+   "band": "lowmid",
+   "strength": 0.312
+  },
+  {
+   "t_sec": 39.509,
+   "frame": 2371,
+   "band": "lowmid",
+   "strength": 0.214
+  },
+  {
+   "t_sec": 39.611,
+   "frame": 2377,
+   "band": "lowmid",
+   "strength": 0.199
+  },
+  {
+   "t_sec": 39.616,
+   "frame": 2377,
+   "band": "vocal",
+   "strength": 0.132
+  },
+  {
+   "t_sec": 39.728,
+   "frame": 2384,
+   "band": "high",
+   "strength": 0.313
+  },
+  {
+   "t_sec": 39.739,
+   "frame": 2384,
+   "band": "lowmid",
+   "strength": 0.585
+  },
+  {
+   "t_sec": 39.739,
+   "frame": 2384,
+   "band": "vocal",
+   "strength": 0.222
+  },
+  {
+   "t_sec": 39.845,
+   "frame": 2391,
+   "band": "lowmid",
+   "strength": 0.159
+  },
+  {
+   "t_sec": 39.92,
+   "frame": 2395,
+   "band": "vocal",
+   "strength": 0.287
+  },
+  {
+   "t_sec": 39.995,
+   "frame": 2400,
+   "band": "lowmid",
+   "strength": 0.082
+  }
+ ],
+ "method": "STFT n_fft=2048 hop=256 (5.33ms), 3 bands (high 2-8kHz, lowmid 60-500Hz, vocal 400-3.5kHz), half-wave-rectified spectral flux, adaptive local-threshold peak-picking with refractory gaps (250ms ticks, 80ms chords, 120ms vocal), refinement to local flux maxima. Labels assigned to MEASURED peak order - no times invented."
+}

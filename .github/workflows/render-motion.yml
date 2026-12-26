@@ -1,0 +1,203 @@
+name: render-motion
+
+# Cloud-only render pipeline for Motion Design skia-python projects.
+# Repo: Reile-jz/motion-design
+# Keeps local 8 GB workstation free of heavy frame rendering.
+# Local-only copyrighted audio stays gitignored and is muxed locally after download.
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project folder under projects/ (e.g. planova-flagship)"
+        required: true
+        default: planova-flagship
+        type: string
+      renderer:
+        description: "Renderer engine (auto detects index.html vs src/render_frames.py)"
+        required: false
+        default: auto
+        type: choice
+        options:
+          - auto
+          - skia
+          - hyperframes
+      crf:
+        description: "H.264 CRF quality (lower = higher quality, default 17)"
+        required: false
+        default: "17"
+        type: string
+      audio_mode:
+        description: "none (video-only, mux locally) or muxed (project has committed audio)"
+        required: false
+        default: none
+        type: choice
+        options:
+          - none
+          - muxed
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-motion-${{ github.ref }}-${{ inputs.project }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: Verify, render 1080p MP4, qa-strip and tempo check
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PROJECT: ${{ inputs.project }}
+      RENDERER: ${{ inputs.renderer }}
+      CRF: ${{ inputs.crf }}
+      AUDIO_MODE: ${{ inputs.audio_mode }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate project path & detect renderer
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$PROJECT" | grep -Eq '^[a-z0-9][a-z0-9-]*$'; then
+            echo "::error::invalid project slug '$PROJECT'"
+            exit 1
+          fi
+          PROJ="projects/$PROJECT"
+          EFF="$RENDERER"
+          if [ "$EFF" = "auto" ]; then
+            if [ -f "$PROJ/index.html" ]; then
+              EFF="hyperframes"
+            elif [ -f "$PROJ/src/render_frames.py" ]; then
+              EFF="skia"
+            else
+              echo "::error::Could not detect renderer in $PROJ"
+              exit 1
+            fi
+          fi
+          if [ "$EFF" = "skia" ] && [ ! -f "$PROJ/src/render_frames.py" ]; then
+            echo "::error::$PROJ/src/render_frames.py not found"
+            exit 1
+          fi
+          if [ "$EFF" = "hyperframes" ] && [ ! -f "$PROJ/index.html" ]; then
+            echo "::error::$PROJ/index.html not found"
+            exit 1
+          fi
+          echo "PROJ=$PROJ" >> "$GITHUB_ENV"
+          echo "EFFECTIVE_RENDERER=$EFF" >> "$GITHUB_ENV"
+          echo "Detected renderer: $EFF"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node 24 (HyperFrames)
+        if: env.EFFECTIVE_RENDERER == 'hyperframes'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install FFmpeg, GL libs and static Linux fonts
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y --no-install-recommends ffmpeg libegl1 libgl1 libfontconfig1 fonts-liberation fonts-dejavu-core
+          ffmpeg -version | head -n 1
+
+      - name: Install Python render dependencies (Skia)
+        if: env.EFFECTIVE_RENDERER == 'skia'
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install skia-python numpy opencv-python-headless
+
+      - name: Install Python audit dependencies (HyperFrames)
+        if: env.EFFECTIVE_RENDERER == 'hyperframes'
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy opencv-python-headless
+
+      - name: Ensure HyperFrames browser
+        if: env.EFFECTIVE_RENDERER == 'hyperframes'
+        run: npx --yes hyperframes browser ensure
+
+      - name: Contrast & QR decode self-check (Skia)
+        if: env.EFFECTIVE_RENDERER == 'skia'
+        run: |
+          python - <<'PY'
+          import sys, os, cv2, numpy as np, skia
+          proj = os.environ["PROJ"]
+          sys.path.insert(0, proj)
+          from src import tokens as T, scenes, qr_matrix as QRM
+          for name, fg in [("BLUE_DARK", T.BLUE_DARK), ("BLUE_DARK2", T.BLUE_DARK2), ("INK_ON_DARK", T.INK_ON_DARK), ("CAPTION_DARK", T.CAPTION_DARK)]:
+              ratio = T.contrast_ratio(fg, T.DARK_BG)
+              print(f"{name} ({fg}) on {T.DARK_BG} = {ratio:.2f}:1")
+              assert ratio >= 4.5, f"{name} fails AA on {T.DARK_BG}"
+          info = skia.ImageInfo.Make(T.W, T.H, skia.ColorType.kBGRA_8888_ColorType, skia.AlphaType.kPremul_AlphaType)
+          buf = bytearray(T.W * T.H * 4)
+          img = scenes.render_frame(1720)
+          assert img.readPixels(info, buf, T.W * 4)
+          arr = np.frombuffer(buf, dtype=np.uint8).reshape((T.H, T.W, 4))
+          crop = arr[T.H - 330:T.H - 50, T.W - 330:T.W - 50, :3].copy()
+          val, _, _ = cv2.QRCodeDetector().detectAndDecode(crop)
+          print(f"QR decoded: {val!r}")
+          assert val == QRM.QR_URL, f"QR mismatch: {val!r}"
+          PY
+
+      - name: Render frames, qa-strip.png and 1080p60 MP4 (Skia)
+        if: env.EFFECTIVE_RENDERER == 'skia'
+        run: |
+          mkdir -p artifacts/frames
+          python "$PROJ/src/render_frames.py" \
+            --out-dir artifacts/frames \
+            --qa-strip artifacts/qa-strip.png \
+            --video-out "artifacts/${PROJECT}-video.mp4" \
+            --crf "$CRF" \
+            --clean
+          rm -rf artifacts/frames
+
+      - name: Check, render 1080p MP4 and qa-strip.png (HyperFrames)
+        if: env.EFFECTIVE_RENDERER == 'hyperframes'
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          (cd "$PROJ" && npx --yes hyperframes check --json > "${GITHUB_WORKSPACE}/artifacts/hf-check.json")
+          (cd "$PROJ" && npx --yes hyperframes render --quality delivery -o "${GITHUB_WORKSPACE}/artifacts/${PROJECT}-video.mp4")
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "artifacts/${PROJECT}-video.mp4")
+          FPS_TILE=$(python -c "print(f'{8.0/max(float(\"$DUR\"),1.0):.6f}')")
+          ffmpeg -y -v error -i "artifacts/${PROJECT}-video.mp4" -vf "fps=${FPS_TILE},scale=480:-1,tile=4x2" -frames:v 1 artifacts/qa-strip.png
+
+      - name: Probe rendered MP4
+        run: |
+          set -euo pipefail
+          ffprobe -v error -print_format json -show_format -show_streams "artifacts/${PROJECT}-video.mp4" > artifacts/probe.json
+          python - <<'PY'
+          import json
+          from fractions import Fraction
+          p = json.load(open("artifacts/probe.json", encoding="utf-8"))
+          v = [s for s in p["streams"] if s["codec_type"] == "video"][0]
+          w, h = int(v["width"]), int(v["height"])
+          fps = Fraction(v["r_frame_rate"])
+          dur = float(p["format"]["duration"])
+          print(f"video={w}x{h} fps={fps} duration={dur:.3f}s pix_fmt={v.get('pix_fmt')}")
+          assert w == 1920 and h == 1080 and fps in (30, 60) and v.get("pix_fmt") == "yuv420p"
+          PY
+
+      - name: Run tempo.py pace check
+        run: |
+          python .agents/skills/cinetic-studio/scripts/tempo.py "artifacts/${PROJECT}-video.mp4" --tail 1 --out artifacts/pace.json | tee artifacts/tempo.txt
+
+      - name: Conditional audio audit (when audio_mode == muxed)
+        if: env.AUDIO_MODE == 'muxed'
+        run: |
+          python tools/audit-motion.py "artifacts/${PROJECT}-video.mp4"
+
+      - name: Upload review artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: motion-render-${{ env.PROJECT }}
+          path: artifacts/
+          retention-days: 1
+          if-no-files-found: warn

@@ -1,0 +1,244 @@
+/* Planova AI v3 — Tactile Kinetic Precision tokens (HyperFrames Lane A)
+ * Matches Blender 5.1.2 Cycles OPTIX studio void (#080B12) for zero-seam compositing.
+ * Zero backdrop-filter, zero nested preserve-3d, zero heavy Gaussian blur filters.
+ */
+:root {
+  /* Dark deep slate-navy studio polarity (v3.1 — bans flat pitch-black voids) */
+  --bg-dark: #0a1120;
+  --surface-dark: #0f182c;
+  --surface-dark-2: #15213a;
+  --border-dark: rgba(90, 162, 255, 0.30);
+
+  /* Light drafting-paper polarity */
+  --bg-light: #f8fafc;
+  --surface-light: #ffffff;
+  --border-light: #cbd5e1;
+
+  /* Luminous cobalt on dark (WCAG AA 7.8:1+) */
+  --cobalt-dark: #5aa2ff;
+  --cobalt-bright: #8cc2ff;
+  --cobalt-soft-dark: rgba(90, 162, 255, 0.16);
+
+  /* Drafting cobalt & navy on light */
+  --cobalt-light: #2a66de;
+  --cobalt-deep: #1e4fb5;
+  --navy: #151f3a;
+
+  /* Semantic accents */
+  --emerald-dark: #22d39a;
+  --emerald-light: #0d835c;
+  --vermilion-dark: #ff5a4e;
+  --vermilion-light: #e34234;
+
+  /* Inks */
+  --ink-dark: #f2f7fc;
+  --muted-dark: #9fb0c9;
+  --ink-light: #0f172a;
+  --muted-light: #475569;
+
+  /* Fonts (bundled HyperFrames families) */
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--bg-dark);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Single-layer camera rig (NO nested preserve-3d anywhere in child elements) */
+.cam-rig {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  overflow: hidden;
+}
+
+.cam-world {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+
+/* Living drafting / topo backdrops (pure CSS gradients & hairlines — CPU fast) */
+.bg-dark-canvas {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 1080px 760px at 22% 26%, rgba(42, 102, 222, 0.22) 0%, rgba(16, 36, 72, 0.12) 44%, transparent 74%),
+    radial-gradient(ellipse 920px 680px at 82% 74%, rgba(56, 189, 248, 0.14) 0%, rgba(14, 30, 58, 0.10) 42%, transparent 72%),
+    linear-gradient(rgba(90, 162, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 162, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(rgba(140, 194, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 194, 255, 0.025) 1px, transparent 1px),
+    #0a1120;
+  background-size: 100% 100%, 100% 100%, 96px 96px, 96px 96px, 24px 24px, 24px 24px, 100% 100%;
+}
+
+/* Minimal 4-corner architectural registration ticks */
+.studio-ticks {
+  position: absolute;
+  inset: 28px;
+  pointer-events: none;
+}
+.studio-ticks span {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: rgba(140, 194, 255, 0.34);
+  border-style: solid;
+  border-width: 0;
+}
+.studio-ticks .tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.studio-ticks .tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.studio-ticks .bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.studio-ticks .br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+.studio-ticks-light span { border-color: rgba(42, 102, 222, 0.34); }
+
+.bg-light-canvas {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 1040px 720px at 78% 26%, rgba(42, 102, 222, 0.09) 0%, transparent 72%),
+    radial-gradient(ellipse 820px 640px at 18% 82%, rgba(13, 131, 92, 0.05) 0%, transparent 70%),
+    #f8fafc;
+}
+
+.drafting-grid-light {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(42, 102, 222, 0.085) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 102, 222, 0.085) 1px, transparent 1px),
+    linear-gradient(rgba(42, 102, 222, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 102, 222, 0.03) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+.topo-svg-layer {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+}
+
+.watermark {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 164px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Tactile elevated UI sheets */
+.sheet-light {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1.5px solid #cbd5e1;
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    0 18px 36px rgba(21, 31, 58, 0.09),
+    0 42px 84px rgba(21, 31, 58, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.sheet-dark {
+  background: linear-gradient(180deg, #111a2c 0%, #0b111e 100%);
+  border: 1.5px solid rgba(90, 162, 255, 0.30);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.48),
+    0 20px 40px rgba(0, 0, 0, 0.54),
+    0 44px 88px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(140, 194, 255, 0.24);
+}
+
+.eyebrow-mono {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* v3.2 Editorial Parallax Depth, Caliper Brackets & Skeleton Shimmers */
+.parallax-wm {
+  position: absolute;
+  font-family: var(--font-sans);
+  font-size: 270px;
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.06;
+}
+.parallax-wm-light {
+  color: #151f3a;
+}
+.parallax-wm-dark {
+  color: #8cc2ff;
+}
+
+.caliper-group {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.caliper-bracket {
+  height: 14px;
+  border-left: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0.65;
+}
+.caliper-light {
+  color: rgba(42, 102, 222, 0.7);
+}
+.caliper-dark {
+  color: rgba(140, 194, 255, 0.68);
+}
+
+.shimmer-bar {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+.shimmer-sweep {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(90, 162, 255, 0.32) 22%,
+    #5aa2ff 50%,
+    rgba(180, 218, 255, 0.92) 66%,
+    transparent 100%
+  );
+  opacity: 0;
+}

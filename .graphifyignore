@@ -1,0 +1,9 @@
+.venv/
+out/
+renders/
+input/
+*.mp4
+*.wav
+*.ogg
+*.png
+*.webm

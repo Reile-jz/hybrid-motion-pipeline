@@ -1,0 +1,89 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0a1120;
+      font-family: "Inter", sans-serif;
+    }
+    #b2-copy-zone {
+      position: absolute;
+      left: 112px;
+      top: 50%;
+      width: 960px;
+      margin-top: -170px;
+      pointer-events: none;
+    }
+    #b2-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #5aa2ff;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    #b2-headline {
+      font-size: 132px;
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 0.96;
+      color: #f2f7fc;
+    }
+    #b2-sub {
+      margin-top: 24px;
+      font-size: 34px;
+      font-weight: 500;
+      color: #9fb0c9;
+      max-width: 760px;
+      line-height: 1.3;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat-02-orb" data-start="3.856" data-duration="3.264">
+    <div class="bg-dark-canvas"></div>
+    <svg class="topo-svg-layer" viewBox="0 0 1920 1080">
+      <ellipse cx="1440" cy="540" rx="460" ry="320" fill="none" stroke="rgba(90,162,255,0.14)" stroke-width="1.5" />
+      <ellipse cx="1440" cy="540" rx="680" ry="470" fill="none" stroke="rgba(56,189,248,0.09)" stroke-width="1.5" />
+      <ellipse cx="420" cy="520" rx="540" ry="360" fill="none" stroke="rgba(90,162,255,0.07)" stroke-width="1.2" />
+    </svg>
+    <div class="studio-ticks"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+
+    <div class="cam-rig">
+      <div id="b2-world" class="cam-world">
+        <!-- Left/center copy stays strictly clear of 3D Focus Core orb on right third -->
+        <div id="b2-copy-zone">
+          <div id="b2-eyebrow">SIGNAL &rarr; SYSTEM</div>
+          <div id="b2-headline">ADAPTIVE<span style="color:#5aa2ff;">.</span></div>
+          <div id="b2-sub">Smart Academic Workload Engine</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#b2-eyebrow", { autoAlpha: 0, x: -32 });
+      gsap.set("#b2-headline", { autoAlpha: 0, x: -64, scale: 1.06 });
+      gsap.set("#b2-sub", { autoAlpha: 0, y: 20 });
+      // Macro camera zoomed tight on right-side 3D orb zone; pulls out earlier at 0.994s local (4.850s global)
+      gsap.set("#b2-world", { scale: 1.72, x: -690, y: -22 });
+
+      // Earlier pull-out so ADAPTIVE. holds readable for ~2.1s before Beat 03
+      tl.to("#b2-world", { scale: 1.0, x: 0, y: 0, duration: 0.54, ease: "expo.out" }, 0.994);
+      tl.to("#b2-eyebrow", { autoAlpha: 1, x: 0, duration: 0.34, ease: "power4.out" }, 1.04);
+      tl.to("#b2-headline", { autoAlpha: 1, x: 0, scale: 1.0, duration: 0.38, ease: "power4.out" }, 1.08);
+      tl.to("#b2-sub", { autoAlpha: 1, y: 0, duration: 0.36, ease: "power4.out" }, 1.18);
+
+      // riff1_slam (1.941s local = 5.797s global): crisp kinetic scale/glow punch
+      tl.to("#b2-headline", { scale: 1.055, textShadow: "0 0 42px rgba(90,162,255,0.68)", duration: 0.10, ease: "power2.out" }, 1.941);
+      tl.to("#b2-headline", { scale: 1.0, textShadow: "0 0 0px rgba(90,162,255,0)", duration: 0.28, ease: "back.out(1.4)" }, 2.041);
+      tl.to("#b2-world", { scale: 1.022, duration: 0.94, ease: "power1.inOut" }, 2.30);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["beat-02-orb"] = tl;
+    })();
+  </script>
+</template>

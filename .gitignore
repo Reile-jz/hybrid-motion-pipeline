@@ -1,0 +1,39 @@
+.venv/
+node_modules/
+out/
+renders/
+_archive/
+input/**/*
+!input/**/.gitkeep
+projects/*/input/*
+__pycache__/
+*.tmp
+*.log
+
+# Render caches and generated media (keep untracked).
+# NOTE: do NOT ignore projects/*/audio/ as a whole — audio/beats.json etc. must stay
+# visible; the binary extensions below already exclude the heavy media in it.
+projects/*/out/
+projects/*/refs/
+projects/*/STORYBOARD/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.png
+!projects/planova-flagship/assets/*.png
+*.jpg
+*.jpeg
+
+# Local bridge / tool artifacts
+.cache/
+.hyperframes/
+*.pyc
+earshot-*.json
+pace.json
+run-meta.json
+

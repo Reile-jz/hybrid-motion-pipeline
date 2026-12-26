@@ -1,0 +1,118 @@
+{
+  "source": "embedded deck bitmaps (refs/img-NN.png), hue-filtered mode/median sampling",
+  "excluded": "QR black (#000000-#0A0A0A) and pure page margins excluded from masks",
+  "version": "v2 - Phase 1.5 semantic accents + white-on-button WCAG",
+  "tokens": {
+    "outer_drafting_bg": "#F8FAFC",
+    "card_surface": "#FFFFFF",
+    "dark_slate_bg": "#20283A",
+    "headline_navy": "#151F3A",
+    "blue_grad_top": "#3E86D2",
+    "blue_grad_bottom": "#3262A6",
+    "btn_primary": "#2A66DE",
+    "purple_bscs2b": "#7A4ADE",
+    "amber_focus": "#CE8E6A",
+    "emerald_safe": "#12BA82",
+    "coral_alert": "#F60202",
+    "muted_border": "#CECFD3",
+    "muted_caption": "#94959B"
+  },
+  "wcag_accents": {
+    "purple_bscs2b": {
+      "vs_outer": 5.2,
+      "vs_card": 5.44,
+      "vs_slate": 2.71,
+      "aa_on_slate": "#B26CFF"
+    },
+    "amber_focus": {
+      "vs_outer": 2.61,
+      "vs_card": 2.73,
+      "vs_slate": 5.4,
+      "aa_on_outer": "#97684E"
+    },
+    "emerald_safe": {
+      "vs_outer": 2.4,
+      "vs_card": 2.51,
+      "vs_slate": 5.87,
+      "aa_on_outer": "#0D835C"
+    },
+    "coral_alert": {
+      "vs_outer": 4.07,
+      "vs_card": 4.26,
+      "vs_slate": 3.46,
+      "aa_on_outer": "#E80202",
+      "aa_on_slate": null
+    },
+    "btn_primary": {
+      "vs_outer": 4.95,
+      "vs_card": 5.18,
+      "vs_slate": 2.84,
+      "aa_on_slate": "#3A8DFF"
+    },
+    "blue_grad_top": {
+      "vs_outer": 3.62,
+      "vs_card": 3.79,
+      "vs_slate": 3.89,
+      "aa_on_outer": "#3676B8",
+      "aa_on_slate": "#4493E7"
+    },
+    "blue_grad_bottom": {
+      "vs_outer": 5.85,
+      "vs_card": 6.12,
+      "vs_slate": 2.41,
+      "aa_on_slate": "#498FF2"
+    },
+    "headline_navy": {
+      "vs_outer": 15.57,
+      "vs_card": 16.29,
+      "vs_slate": 1.11,
+      "aa_on_slate": null
+    }
+  },
+  "wcag_white_on_button": {
+    "btn_primary": {
+      "white_text": 5.18,
+      "verdict": "PASS_AA"
+    },
+    "blue_grad_bottom": {
+      "white_text": 6.12,
+      "verdict": "PASS_AA"
+    },
+    "purple_bscs2b": {
+      "white_text": 5.44,
+      "verdict": "PASS_AA"
+    },
+    "coral_alert": {
+      "white_text": 4.26,
+      "verdict": "PASS_LARGE_UI",
+      "darkened_for_aa": "#CE0000",
+      "darkened_ratio": 5.79
+    },
+    "blue_grad_top": {
+      "white_text": 3.79,
+      "verdict": "PASS_LARGE_UI",
+      "darkened_for_aa": "#165EAA",
+      "darkened_ratio": 6.53
+    }
+  },
+  "wcag_ink": {
+    "primary_ink": {
+      "vs_outer": 16.71,
+      "vs_card": 17.48,
+      "vs_slate": 1.19,
+      "on_slate_candidate": "#F2F7FC"
+    },
+    "secondary_ink": {
+      "vs_outer": 2.85,
+      "vs_card": 2.99,
+      "vs_slate": 4.93,
+      "on_slate_candidate": null
+    }
+  },
+  "backgrounds": {
+    "outer_drafting_bg": "#F8FAFC",
+    "card_surface": "#FFFFFF",
+    "dark_slate_bg": "#20283A"
+  },
+  "limitation": "bitmap sampling of embedded screenshots; vector-only fills (logo path strokes) approximated by bitmap modes"
+}

@@ -1,0 +1,125 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #080b12;
+      font-family: "Inter", sans-serif;
+    }
+    .b1-slap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .b1-light {
+      background:
+        radial-gradient(ellipse 1100px 760px at 50% 48%, #ffffff 0%, #f1f5fb 70%, #e6edf8 100%);
+      color: #151f3a;
+    }
+    .b1-dark {
+      background:
+        radial-gradient(ellipse 980px 680px at 50% 50%, rgba(42, 102, 222, 0.22) 0%, rgba(8, 11, 18, 0.92) 66%, #080b12 100%);
+      color: #f2f7fc;
+    }
+    .b1-word {
+      font-size: 196px;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .b1-accent-line {
+      width: 140px;
+      height: 8px;
+      border-radius: 4px;
+      margin-top: 28px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat-01-manifesto" data-start="0" data-duration="3.856">
+    <!-- Subtle opening ignition mark (0.000 - 0.512s) over #root dark canvas -->
+    <div id="b1-s0" style="position:absolute;left:50%;top:50%;width:640px;height:180px;margin-left:-320px;margin-top:-90px;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+      <div id="b1-s0-label" style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;letter-spacing:0.28em;color:#5aa2ff;">PLANOVA AI</div>
+      <div id="b1-s0-bar" style="width:96px;height:4px;background:#5aa2ff;margin-top:18px;"></div>
+    </div>
+
+    <!-- Full-bleed centered slap 1: DEADLINES. (0.512 - 1.179s) -->
+    <div id="b1-s1" class="b1-slap b1-light">
+      <div id="b1-w1" class="b1-word" style="font-size:184px;">DEADLINES.</div>
+      <div class="b1-accent-line" id="b1-a1" style="background:#e34234;"></div>
+    </div>
+
+    <!-- Full-bleed centered slap 2: CALENDARS (1.179 - 1.861s) -->
+    <div id="b1-s2" class="b1-slap b1-dark">
+      <div id="b1-w2" class="b1-word" style="font-size:172px;">CALENDARS</div>
+      <div class="b1-accent-line" id="b1-a2" style="background:#5aa2ff;"></div>
+    </div>
+
+    <!-- Full-bleed centered slap 3: DON'T (1.861 - 2.517s) -->
+    <div id="b1-s3" class="b1-slap b1-light">
+      <div id="b1-w3" class="b1-word" style="font-size:232px;color:#e34234;">DON&rsquo;T</div>
+      <div class="b1-accent-line" id="b1-a3" style="background:#151f3a;"></div>
+    </div>
+
+    <!-- Full-bleed centered slap 4: HELP. (2.517 - 3.856s) — period '.' pops as Focus Core anchor -->
+    <div id="b1-s4" class="b1-slap b1-dark">
+      <div id="b1-w4-wrap" style="display:flex;align-items:baseline;gap:0;">
+        <span id="b1-w4" class="b1-word" style="font-size:248px;">HELP</span>
+        <span id="b1-period-slot" style="display:inline-block;width:62px;"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(["#b1-s1", "#b1-s2", "#b1-s3", "#b1-s4"], { autoAlpha: 0 });
+      gsap.set("#b1-s0", { autoAlpha: 1 });
+      gsap.set("#b1-s0-bar", { scaleX: 0.15, transformOrigin: "50% 50%" });
+      gsap.set(["#b1-w1", "#b1-w2", "#b1-w3", "#b1-w4"], { scale: 1.18, y: 16 });
+      gsap.set(["#b1-a1", "#b1-a2", "#b1-a3"], { scaleX: 0, transformOrigin: "50% 50%" });
+
+      // Opening signal pulse (0.000 -> 0.512s)
+      tl.to("#b1-s0-bar", { scaleX: 2.2, duration: 0.48, ease: "expo.in" }, 0.0);
+      tl.to("#b1-s0-label", { scale: 1.08, opacity: 0.45, duration: 0.48, ease: "expo.in" }, 0.0);
+
+      // Slap 1: LIGHT — DEADLINES. (0.512 -> 1.179s)
+      tl.set("#b1-s0", { autoAlpha: 0 }, 0.512);
+      tl.set("#b1-s1", { autoAlpha: 1 }, 0.512);
+      tl.to("#b1-w1", { scale: 1.0, y: 0, duration: 0.22, ease: "power4.out" }, 0.512);
+      tl.to("#b1-a1", { scaleX: 1, duration: 0.24, ease: "expo.out" }, 0.52);
+      tl.to("#b1-w1", { scale: 1.032, duration: 0.26, ease: "power1.out" }, 0.74);
+      tl.to("#b1-w1", { scale: 1.08, duration: 0.17, ease: "expo.in" }, 1.005);
+
+      // Slap 2: DARK — CALENDARS (1.179 -> 1.861s)
+      tl.set("#b1-s1", { autoAlpha: 0 }, 1.179);
+      tl.set("#b1-s2", { autoAlpha: 1 }, 1.179);
+      tl.to("#b1-w2", { scale: 1.0, y: 0, duration: 0.22, ease: "power4.out" }, 1.179);
+      tl.to("#b1-a2", { scaleX: 1, duration: 0.24, ease: "expo.out" }, 1.19);
+      tl.to("#b1-w2", { scale: 1.035, duration: 0.27, ease: "power1.out" }, 1.405);
+      tl.to("#b1-w2", { scale: 1.08, duration: 0.18, ease: "expo.in" }, 1.68);
+
+      // Slap 3: LIGHT — DON'T (1.861 -> 2.517s)
+      tl.set("#b1-s2", { autoAlpha: 0 }, 1.861);
+      tl.set("#b1-s3", { autoAlpha: 1 }, 1.861);
+      tl.to("#b1-w3", { scale: 1.0, y: 0, duration: 0.22, ease: "power4.out" }, 1.861);
+      tl.to("#b1-a3", { scaleX: 1, duration: 0.24, ease: "expo.out" }, 1.87);
+      tl.to("#b1-w3", { scale: 1.038, duration: 0.25, ease: "power1.out" }, 2.085);
+      tl.to("#b1-w3", { scale: 1.09, duration: 0.17, ease: "expo.in" }, 2.34);
+
+      // Slap 4: DARK — HELP. (2.517 -> 3.856s)
+      tl.set("#b1-s3", { autoAlpha: 0 }, 2.517);
+      tl.set("#b1-s4", { autoAlpha: 1 }, 2.517);
+      tl.to("#b1-w4", { scale: 1.0, y: 0, duration: 0.24, ease: "power4.out" }, 2.517);
+      tl.to("#b1-w4-wrap", { x: -42, duration: 0.85, ease: "power3.inOut" }, 2.95);
+      tl.to("#b1-w4", { opacity: 0.22, scale: 1.06, duration: 0.19, ease: "expo.in" }, 3.66);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["beat-01-manifesto"] = tl;
+    })();
+  </script>
+</template>

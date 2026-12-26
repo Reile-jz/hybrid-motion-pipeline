@@ -1,0 +1,285 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0a1120;
+      font-family: "Inter", sans-serif;
+      color: #f2f7fc;
+    }
+    #b4-left {
+      position: absolute;
+      left: 140px;
+      top: 158px;
+      width: 760px;
+    }
+    #b4-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #5aa2ff;
+    }
+    #b4-title {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #f2f7fc;
+      margin-top: 12px;
+    }
+    #b4-divider {
+      width: 560px;
+      height: 2px;
+      background: linear-gradient(90deg, #5aa2ff 0%, rgba(90, 162, 255, 0.12) 100%);
+      margin: 36px 0 42px;
+    }
+    .b4-metric-num {
+      font-size: 126px;
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      line-height: 0.94;
+      white-space: nowrap;
+    }
+    .b4-metric-label {
+      font-size: 28px;
+      font-weight: 600;
+      color: #9fb0c9;
+      margin-top: 10px;
+      margin-bottom: 12px;
+      white-space: nowrap;
+    }
+    #b4-right {
+      position: absolute;
+      right: 150px;
+      top: 112px;
+      width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #b4-dial-wrap {
+      position: relative;
+      width: 580px;
+      height: 580px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #b4-dial-text {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    #b4-clock {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 118px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #f2f7fc;
+    }
+    #b4-phase {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #5aa2ff;
+      margin-top: 8px;
+    }
+    #b4-toggle-card {
+      margin-top: 52px;
+      width: 600px;
+      height: 116px;
+      border-radius: 22px;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #b4-toggle-label {
+      font-size: 32px;
+      font-weight: 800;
+      color: #f2f7fc;
+    }
+    #b4-switch {
+      position: relative;
+      width: 176px;
+      height: 64px;
+      border-radius: 999px;
+      background: #1c2840;
+      border: 2px solid rgba(90, 162, 255, 0.45);
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+    }
+    #b4-switch-bg {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #22d39a;
+      opacity: 0;
+    }
+    #b4-switch-txt {
+      position: relative;
+      z-index: 2;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 24px;
+      font-weight: 800;
+      color: #080b12;
+      margin-left: 6px;
+    }
+    #b4-knob {
+      position: absolute;
+      left: 8px;
+      top: 6px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #f2f7fc;
+      z-index: 3;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat-04-focus" data-start="11.68" data-duration="3.797">
+    <div class="bg-dark-canvas"></div>
+    <svg class="topo-svg-layer" viewBox="0 0 1920 1080">
+      <ellipse cx="1370" cy="400" rx="440" ry="340" fill="none" stroke="rgba(90,162,255,0.12)" stroke-width="1.5" />
+      <ellipse cx="1370" cy="400" rx="640" ry="490" fill="none" stroke="rgba(56,189,248,0.08)" stroke-width="1.2" />
+      <ellipse cx="320" cy="600" rx="480" ry="360" fill="none" stroke="rgba(90,162,255,0.06)" stroke-width="1.2" />
+    </svg>
+    <div class="studio-ticks"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+    <div id="b4-wm" class="parallax-wm parallax-wm-dark" data-layout-allow-occlusion style="left:80px;top:380px;">FOCUS</div>
+
+    <div class="cam-rig">
+      <div id="b4-world" class="cam-world">
+        <div class="caliper-group caliper-dark" style="right:152px;top:56px;">
+          <div class="caliper-bracket" style="width:76px;"></div>
+          <span>guard="on-device"</span>
+        </div>
+        <!-- Left column: Clean metrics ONLY (Redline #4 — redundant Focus Guard box removed) -->
+        <div id="b4-left">
+          <div id="b4-eyebrow">02 // FOCUS STUDIO</div>
+          <div id="b4-title">Adaptive Pomodoro</div>
+          <div id="b4-divider"></div>
+
+          <div id="b4-metrics-row" style="display:flex;gap:56px;align-items:flex-start;">
+            <div id="b4-m1">
+              <div class="b4-metric-num" id="b4-num1" style="color:#22d39a;">+0%</div>
+              <div class="b4-metric-label">task completion</div>
+            </div>
+
+            <div id="b4-m2">
+              <div class="b4-metric-num" id="b4-num2" style="color:#5aa2ff;">&minus;0%</div>
+              <div class="b4-metric-label">concentration breaks</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Segmented Pomodoro Dial + Clean Focus Guard [ON] toggle -->
+        <div id="b4-right">
+          <div id="b4-dial-wrap">
+            <svg viewBox="0 0 580 580" style="position:absolute;inset:0;width:580px;height:580px;">
+              <!-- Outer subtle segmented tick track -->
+              <circle cx="290" cy="290" r="264" fill="none" stroke="rgba(90,162,255,0.18)" stroke-width="18" stroke-dasharray="14 14" />
+              <!-- Inner specular track -->
+              <circle cx="290" cy="290" r="224" fill="#0d1423" stroke="rgba(140,194,255,0.28)" stroke-width="2" />
+              <!-- Active cobalt progress arc -->
+              <circle
+                id="b4-arc"
+                cx="290"
+                cy="290"
+                r="264"
+                fill="none"
+                stroke="#5aa2ff"
+                stroke-width="20"
+                stroke-linecap="round"
+                stroke-dasharray="1658.76"
+                stroke-dashoffset="420"
+                transform="rotate(-90 290 290)"
+              />
+            </svg>
+            <div id="b4-dial-text">
+              <div id="b4-clock">25:00</div>
+              <div id="b4-phase">DEEP FOCUS</div>
+            </div>
+          </div>
+
+          <div id="b4-toggle-card" class="sheet-dark">
+            <div id="b4-toggle-label">Focus Guard</div>
+            <div id="b4-switch">
+              <div id="b4-switch-bg"></div>
+              <div id="b4-switch-txt">ON</div>
+              <div id="b4-knob"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Beat-locked macro camera tour (1.88x dial -> centered Focus Guard ON -> slide-split metrics -> 0.68s wide 1.0x hold)
+      gsap.set("#b4-world", { scale: 1.88, x: -790, y: 245 });
+      gsap.set("#b4-wm", { x: -237 });
+      gsap.set(["#b4-eyebrow", "#b4-title", "#b4-divider"], { autoAlpha: 1, x: 0 });
+      gsap.set("#b4-m1", { autoAlpha: 0, x: 150, y: 24 });
+      gsap.set("#b4-m2", { autoAlpha: 0, x: 36, y: 0 });
+      gsap.set("#b4-dial-wrap", { autoAlpha: 1, scale: 0.94 });
+      gsap.set("#b4-arc", { strokeDashoffset: 1320 });
+      gsap.set("#b4-toggle-card", { autoAlpha: 1, y: 0 });
+      gsap.set("#b4-switch-bg", { opacity: 0 });
+      gsap.set("#b4-switch-txt", { opacity: 0 });
+      gsap.set("#b4-knob", { x: 0 });
+
+      const num1 = document.getElementById("b4-num1");
+      const num2 = document.getElementById("b4-num2");
+      const p1 = { v: 0 };
+      const p2 = { v: 0 };
+
+      // 0.00 -> 0.82s: 25:00 DEEP FOCUS timer turning on & sweeping tight macro
+      tl.to("#b4-dial-wrap", { scale: 1.0, duration: 0.42, ease: "power4.out" }, 0.0);
+      tl.to("#b4-arc", { strokeDashoffset: 360, duration: 0.88, ease: "power3.out" }, 0.06);
+
+      // 0.82 -> 1.20s: Center Focus Guard dead-on (960, 540) — zero right-edge clip
+      tl.to("#b4-world", { scale: 1.68, x: -790, y: -440, duration: 0.38, ease: "power3.inOut" }, 0.82);
+      tl.to("#b4-wm", { x: -237, duration: 0.38, ease: "power3.inOut" }, 0.82);
+      tl.to("#b4-knob", { x: 108, duration: 0.28, ease: "back.out(1.4)" }, 1.28);
+      tl.to("#b4-toggle-card", { scale: 1.036, duration: 0.12, ease: "power2.out" }, 1.28);
+      tl.to("#b4-toggle-card", { scale: 1.0, duration: 0.26, ease: "back.out(1.4)" }, 1.40);
+      tl.to("#b4-switch-bg", { opacity: 1, duration: 0.18, ease: "power2.out" }, 1.28);
+      tl.to("#b4-switch-txt", { opacity: 1, duration: 0.18, ease: "power2.out" }, 1.33);
+
+      // 1.54 -> 1.84s: Whip-pan left to metrics (Save -> Save $20 slide-split reveal)
+      tl.to("#b4-world", { scale: 1.48, x: 560, y: -50, duration: 0.30, ease: "power4.inOut" }, 1.54);
+      tl.to("#b4-wm", { x: 168, duration: 0.30, ease: "power4.inOut" }, 1.54);
+      tl.to("#b4-m1", { autoAlpha: 1, y: 0, duration: 0.28, ease: "power4.out" }, 1.86);
+      tl.to(p1, {
+        v: 22,
+        duration: 0.38,
+        ease: "power3.out",
+        onUpdate: function () { num1.textContent = "+" + Math.round(p1.v) + "%"; }
+      }, 1.86);
+
+      // Slide +22% smoothly left as -40% drops in beside it (finishes 1.05s before cut!)
+      tl.to("#b4-m1", { x: 0, duration: 0.32, ease: "expo.out" }, 2.30);
+      tl.to("#b4-m2", { autoAlpha: 1, x: 0, duration: 0.32, ease: "expo.out" }, 2.32);
+      tl.to(p2, {
+        v: 40,
+        duration: 0.40,
+        ease: "power3.out",
+        onUpdate: function () { num2.textContent = "\u2212" + Math.round(p2.v) + "%"; }
+      }, 2.34);
+
+      // 2.78 -> 3.12s: Snap-zoom out to 1.0x, holding wide Adaptive Pomodoro cleanly for 0.68s
+      tl.to("#b4-world", { scale: 1.0, x: 0, y: 0, duration: 0.34, ease: "expo.out" }, 2.78);
+      tl.to("#b4-wm", { x: 0, duration: 0.34, ease: "expo.out" }, 2.78);
+      tl.to("#b4-world", { scale: 1.018, duration: 0.66, ease: "power1.inOut" }, 3.12);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["beat-04-focus"] = tl;
+    })();
+  </script>
+</template>

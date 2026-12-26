@@ -1,0 +1,261 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    /* Persistent Focus Core ● baton — reserved strictly for hero brand moments */
+    #anchor-dot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      border-radius: 50%;
+      background: #5aa2ff;
+      box-shadow: 0 0 0 6px rgba(90, 162, 255, 0.24), 0 0 28px rgba(90, 162, 255, 0.65);
+    }
+    #anchor-ring {
+      position: absolute;
+      left: -14px;
+      top: -14px;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(90, 162, 255, 0.70);
+    }
+    /* Sharp Act 2 pointer cursor + click ripple */
+    #ui-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 42px;
+      height: 50px;
+      transform-origin: 0% 0%;
+      z-index: 6;
+    }
+    #ui-ripple {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 56px;
+      margin-left: -28px;
+      margin-top: -28px;
+      border-radius: 50%;
+      border: 3px solid #5aa2ff;
+      opacity: 0;
+      z-index: 5;
+    }
+    /* Cobalt vertical scanline / caret wipe bridging Act 2 polarity cuts */
+    #scanline-wipe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 160px;
+      height: 1080px;
+      background: linear-gradient(90deg, transparent 0%, rgba(42, 102, 222, 0.14) 55%, rgba(90, 162, 255, 0.42) 100%);
+      border-right: 4px solid #5aa2ff;
+      box-shadow: 8px 0 32px rgba(90, 162, 255, 0.72);
+      opacity: 0;
+      z-index: 9;
+    }
+    #scanline-badge {
+      position: absolute;
+      top: 38px;
+      right: 18px;
+      background: #2a66de;
+      color: #ffffff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 6px;
+      letter-spacing: 0.08em;
+    }
+    /* Minimal docked Act 2 module pill (solid slate — zero backdrop-filter) */
+    #act2-pill {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      margin-left: -260px;
+      width: 520px;
+      height: 42px;
+      border-radius: 999px;
+      background: #10192d;
+      border: 1.5px solid rgba(90, 162, 255, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      opacity: 0;
+      z-index: 7;
+    }
+    .pill-item {
+      flex: 1;
+      height: 32px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #9fb0c9;
+    }
+  </style>
+
+  <div id="root" data-composition-id="focus-anchor" data-start="0" data-duration="30.709">
+    <div id="anchor-dot">
+      <div id="anchor-ring"></div>
+    </div>
+
+    <div id="ui-ripple"></div>
+    <svg id="ui-cursor" viewBox="0 0 42 50" width="42" height="50">
+      <path d="M5 5 L5 41 L14 32 L21 47 L28 44 L21 29 L34 29 Z" fill="#0a1120" opacity="0.28" />
+      <path d="M3 2 L3 38 L12 29 L19 44 L26 41 L19 26 L32 26 Z" fill="#0a1120" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+    </svg>
+
+    <div id="scanline-wipe">
+      <div id="scanline-badge">01</div>
+    </div>
+
+    <div id="act2-pill">
+      <div class="pill-item" id="pill-01">Schedule</div>
+      <div class="pill-item" id="pill-02">Focus</div>
+      <div class="pill-item" id="pill-03">Wellness</div>
+      <div class="pill-item" id="pill-04">Roster</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const dot = "#anchor-dot";
+      const ring = "#anchor-ring";
+      const cur = "#ui-cursor";
+      const rip = "#ui-ripple";
+      const wipe = "#scanline-wipe";
+      const badgeEl = document.getElementById("scanline-badge");
+      const pills = [
+        document.getElementById("pill-01"),
+        document.getElementById("pill-02"),
+        document.getElementById("pill-03"),
+        document.getElementById("pill-04"),
+      ];
+      function setActivePill(idx) {
+        pills.forEach(function (el, i) {
+          el.style.background = i === idx ? "#2a66de" : "transparent";
+          el.style.color = i === idx ? "#ffffff" : "#9fb0c9";
+        });
+      }
+
+      gsap.set(dot, { x: 1254, y: 604, scale: 0.0, autoAlpha: 0, backgroundColor: "#5aa2ff" });
+      gsap.set(ring, { scale: 0.6, opacity: 0, borderColor: "rgba(90,162,255,0.75)" });
+      gsap.set(cur, { autoAlpha: 0, x: 0, y: 0, scale: 1 });
+      gsap.set(rip, { opacity: 0, scale: 0.25 });
+      gsap.set(wipe, { x: -200, autoAlpha: 0 });
+      gsap.set("#act2-pill", { autoAlpha: 0, y: 12 });
+
+      // Hero Focus Core: Beat 01 HELP. -> immediate carry into Beat 02 orb ignition point (1404, 591)
+      tl.to(dot, { autoAlpha: 1, scale: 1.05, duration: 0.24, ease: "expo.out" }, 2.52);
+      tl.to(ring, { opacity: 0.9, scale: 1.0, duration: 0.30, ease: "expo.out" }, 2.56);
+      tl.to(dot, { x: 1240, y: 540, scale: 1.5, duration: 0.89, ease: "power2.inOut" }, 2.95);
+      tl.to(dot, { x: 1404, y: 591, duration: 1.21, ease: "power3.inOut" }, 3.856);
+      tl.to(dot, { scale: 2.35, duration: 0.62, ease: "power2.out" }, 3.856);
+      tl.to(dot, { scale: 1.05, duration: 0.59, ease: "power3.in" }, 4.476);
+      tl.to(ring, { scale: 1.85, opacity: 0.55, duration: 0.62, ease: "power2.out" }, 3.856);
+      tl.to(ring, { scale: 0.95, opacity: 0.85, duration: 0.59, ease: "power3.in" }, 4.476);
+      tl.to(dot, { autoAlpha: 0, duration: 0.08, ease: "power2.in" }, 5.08);
+      tl.to(ring, { opacity: 0, duration: 0.08, ease: "power2.in" }, 5.08);
+
+      // Act 2 Sharp Pointer Cursor + Click Ripples
+      // Beat 03: [Auto-Smart Plotting] click dead-on 10.384s
+      tl.set(cur, { x: 1360, y: 560, scale: 1 }, 9.80);
+      tl.to(cur, { x: 1222, y: 450, autoAlpha: 1, duration: 0.40, ease: "power3.out" }, 9.88);
+      tl.to(cur, { scale: 0.82, duration: 0.076, ease: "power3.in" }, 10.304);
+      tl.to(cur, { scale: 1.0, duration: 0.116, ease: "back.out(1.4)" }, 10.384);
+      tl.set(rip, { x: 1222, y: 450 }, 10.38);
+      tl.fromTo(rip, { scale: 0.25, opacity: 0.95 }, { scale: 2.5, opacity: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 10.384);
+      tl.to(cur, { autoAlpha: 0, duration: 0.14, ease: "power2.in" }, 10.52);
+
+      // Beat 04: Focus Guard toggle click dead-on 12.98s
+      tl.set(cur, { x: 1370, y: 620, scale: 1 }, 12.56);
+      tl.to(cur, { x: 1255, y: 540, autoAlpha: 1, duration: 0.26, ease: "power3.out" }, 12.64);
+      tl.to(cur, { scale: 0.82, duration: 0.06, ease: "power3.in" }, 12.91);
+      tl.to(cur, { scale: 1.0, duration: 0.14, ease: "back.out(1.4)" }, 12.98);
+      tl.set(rip, { x: 1255, y: 540 }, 12.97);
+      tl.fromTo(rip, { scale: 0.25, opacity: 0.95 }, { scale: 2.5, opacity: 0, duration: 0.32, ease: "expo.out", immediateRender: false }, 12.98);
+      tl.to(cur, { autoAlpha: 0, duration: 0.12, ease: "power2.in" }, 13.16);
+
+      // Beat 05: Monthly Reflection slider drag (15.517 -> 16.657s)
+      tl.set(cur, { x: 778, y: 538, scale: 1 }, 15.48);
+      tl.to(cur, { scale: 0.88, autoAlpha: 1, duration: 0.032, ease: "power2.out" }, 15.482);
+      tl.to(cur, { x: 1051, duration: 1.14, ease: "power2.inOut" }, 15.517);
+      tl.to(cur, { scale: 1.0, duration: 0.055, ease: "back.out(1.4)" }, 16.66);
+      tl.set(rip, { x: 1051, y: 538 }, 16.65);
+      tl.fromTo(rip, { scale: 0.25, opacity: 0.8 }, { scale: 2.2, opacity: 0, duration: 0.28, ease: "expo.out", immediateRender: false }, 16.66);
+      tl.to(cur, { autoAlpha: 0, duration: 0.12, ease: "power2.in" }, 16.72);
+
+      // Beat 06: [Approve All] click dead-on 20.160s
+      tl.set(cur, { x: 1490, y: 790, scale: 1 }, 19.58);
+      tl.to(cur, { x: 1382, y: 693, autoAlpha: 1, duration: 0.41, ease: "power3.out" }, 19.64);
+      tl.to(cur, { scale: 0.82, duration: 0.06, ease: "power3.in" }, 20.09);
+      tl.to(cur, { scale: 1.0, duration: 0.12, ease: "back.out(1.4)" }, 20.16);
+      tl.set(rip, { x: 1382, y: 693 }, 20.155);
+      tl.fromTo(rip, { scale: 0.25, opacity: 0.95 }, { scale: 2.5, opacity: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 20.16);
+      tl.to(cur, { autoAlpha: 0, duration: 0.12, ease: "power2.in" }, 20.30);
+
+      // Cobalt Scanline / Caret Wipes across Act 2 polarity boundaries
+      [
+        { t: 6.95, lbl: "01" },
+        { t: 11.51, lbl: "02" },
+        { t: 15.31, lbl: "03" },
+        { t: 18.01, lbl: "04" },
+      ].forEach(function (w) {
+        tl.call(function () { badgeEl.textContent = w.lbl; }, null, w.t);
+        tl.set(wipe, { x: -200, autoAlpha: 1 }, w.t);
+        tl.to(wipe, { x: 2120, duration: 0.34, ease: "power4.inOut" }, w.t + 0.002);
+        tl.set(wipe, { autoAlpha: 0 }, w.t + 0.345);
+      });
+
+      // Docked Act 2 Module Pill (auto-hides on bottom-edge macro zooms)
+      tl.call(function () { setActivePill(0); }, null, 7.20);
+      tl.to("#act2-pill", { autoAlpha: 1, y: 0, duration: 0.24, ease: "expo.out" }, 7.22);
+      tl.call(function () { setActivePill(1); }, null, 11.68);
+      tl.to("#act2-pill", { autoAlpha: 0, y: 10, duration: 0.12, ease: "power2.in" }, 12.48);
+      tl.to("#act2-pill", { autoAlpha: 1, y: 0, duration: 0.14, ease: "expo.out" }, 13.48);
+      tl.call(function () { setActivePill(2); }, null, 15.48);
+      tl.to("#act2-pill", { autoAlpha: 0, y: 10, duration: 0.12, ease: "power2.in" }, 16.60);
+      tl.to("#act2-pill", { autoAlpha: 1, y: 0, duration: 0.14, ease: "expo.out" }, 17.42);
+      tl.to("#act2-pill", { autoAlpha: 0, y: 10, duration: 0.12, ease: "power2.in" }, 18.02);
+      tl.call(function () { setActivePill(3); }, null, 22.92);
+      tl.to("#act2-pill", { autoAlpha: 1, y: 0, duration: 0.18, ease: "expo.out" }, 22.94);
+      tl.to("#act2-pill", { autoAlpha: 0, y: 10, duration: 0.14, ease: "power2.in" }, 23.96);
+
+      // Hero Focus Core: Beat 07 taut dot beneath '?' in "PLANO BA?"
+      tl.set(dot, { x: 1352, y: 678, scale: 0.68, backgroundColor: "#2a66de" }, 24.16);
+      tl.set(ring, { borderColor: "rgba(42,102,222,0.55)", scale: 1.0 }, 24.16);
+      tl.to(dot, { autoAlpha: 1, duration: 0.30, ease: "expo.out" }, 24.34);
+      tl.to(ring, { opacity: 0.85, duration: 0.30, ease: "expo.out" }, 24.34);
+      tl.to(dot, { scale: 0.84, y: 668, duration: 1.15, ease: "power1.in" }, 24.72);
+      tl.to(dot, { autoAlpha: 0, duration: 0.06 }, 25.88);
+      tl.set(ring, { opacity: 0 }, 25.88);
+
+      // Hero Focus Core: Beat 09 calm signature dot beside "AI"
+      tl.set(dot, { x: 328, y: 516, scale: 0.78, backgroundColor: "#2a66de" }, 28.68);
+      tl.set(ring, { borderColor: "rgba(42,102,222,0.65)", scale: 1.0 }, 28.68);
+      tl.to(dot, { autoAlpha: 1, scale: 0.86, duration: 0.42, ease: "expo.out" }, 28.86);
+      tl.to(ring, { opacity: 0.8, duration: 0.42, ease: "expo.out" }, 28.86);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["focus-anchor"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,326 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0a1120;
+      font-family: "Inter", sans-serif;
+      color: #f2f7fc;
+    }
+    #b6-sheet {
+      position: absolute;
+      left: 140px;
+      top: 108px;
+      width: 1640px;
+      height: 864px;
+      border-radius: 26px;
+      padding: 48px 56px;
+    }
+    #b6-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 32px;
+      border-bottom: 1.5px solid rgba(90, 162, 255, 0.22);
+    }
+    #b6-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #5aa2ff;
+    }
+    #b6-title {
+      font-size: 60px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-top: 8px;
+    }
+    #b6-counter-box {
+      padding: 18px 34px;
+      border-radius: 18px;
+      border: 2px solid rgba(90, 162, 255, 0.42);
+      background: #0a101d;
+      text-align: center;
+      min-width: 310px;
+    }
+    #b6-counter-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 68px;
+      font-weight: 800;
+      line-height: 1;
+      color: #f2f7fc;
+    }
+    #b6-counter-lbl {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #22d39a;
+      margin-top: 8px;
+    }
+    #b6-rows {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .b6-row {
+      height: 102px;
+      border-radius: 16px;
+      background: #0d1526;
+      border: 1.5px solid rgba(90, 162, 255, 0.20);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .b6-row-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .b6-check {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 2.5px solid rgba(90, 162, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 900;
+      color: #080b12;
+      position: relative;
+      overflow: hidden;
+    }
+    .b6-check-fill {
+      position: absolute;
+      inset: 0;
+      background: #22d39a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+    }
+    .b6-name {
+      font-size: 30px;
+      font-weight: 800;
+      color: #f2f7fc;
+    }
+    .b6-meta {
+      font-size: 24px;
+      font-weight: 500;
+      color: #9fb0c9;
+      margin-top: 2px;
+    }
+    .b6-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      font-weight: 800;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(90, 162, 255, 0.35);
+      color: #8cc2ff;
+      position: relative;
+      overflow: hidden;
+    }
+    .b6-badge-ok {
+      border-color: #22d39a;
+      color: #080b12;
+      background: #22d39a;
+    }
+    #b6-cta-bar {
+      position: absolute;
+      right: 56px;
+      bottom: 42px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    #b6-pending-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 26px;
+      font-weight: 700;
+      color: #ff5a4e;
+    }
+    #b6-approve-btn {
+      position: relative;
+      width: 380px;
+      height: 88px;
+      border-radius: 16px;
+      background: #5aa2ff;
+      color: #080b12;
+      font-size: 34px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(90, 162, 255, 0.32);
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat-06-professor" data-start="18.176" data-duration="5.957">
+    <div class="bg-dark-canvas"></div>
+    <svg class="topo-svg-layer" viewBox="0 0 1920 1080">
+      <ellipse cx="420" cy="400" rx="520" ry="380" fill="none" stroke="rgba(90,162,255,0.11)" stroke-width="1.5" />
+      <ellipse cx="1520" cy="680" rx="480" ry="340" fill="none" stroke="rgba(56,189,248,0.10)" stroke-width="1.5" />
+    </svg>
+    <div class="studio-ticks"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+    <div id="b6-wm" class="parallax-wm parallax-wm-dark" data-layout-allow-occlusion style="left:110px;top:370px;">ROSTER</div>
+
+    <div class="cam-rig">
+      <div id="b6-world" class="cam-world">
+        <div class="caliper-group caliper-dark" style="right:146px;top:64px;">
+          <div class="caliper-bracket" style="width:76px;"></div>
+          <span>sync="realtime"</span>
+        </div>
+        <div id="b6-sheet" class="sheet-dark">
+          <div id="b6-top">
+            <div>
+              <div id="b6-eyebrow">04 // PROFESSOR SIDE UI</div>
+              <div id="b6-title">Instant Roster Visibility</div>
+            </div>
+            <div id="b6-counter-box">
+              <div id="b6-counter-val">12 / 38</div>
+              <div id="b6-counter-lbl">ADMITTED</div>
+            </div>
+          </div>
+
+          <div id="b6-rows">
+            <div class="b6-row" id="b6-r1">
+              <div class="b6-row-left">
+                <div class="b6-check"><div class="b6-check-fill" id="b6-c1">&#10003;</div></div>
+                <div>
+                  <div class="b6-name">BSCS 2-B &middot; Section Invite Link</div>
+                  <div class="b6-meta">One-Click Invite Links</div>
+                </div>
+              </div>
+              <div class="b6-badge b6-badge-ok" id="b6-bg1">ACTIVE<div class="shimmer-bar"><div class="shimmer-sweep" id="b6-shim-1"></div></div></div>
+            </div>
+
+            <div class="b6-row" id="b6-r2">
+              <div class="b6-row-left">
+                <div class="b6-check"><div class="b6-check-fill" id="b6-c2">&#10003;</div></div>
+                <div>
+                  <div class="b6-name">Student Batch Review Queue</div>
+                  <div class="b6-meta">Approval-Gated Access</div>
+                </div>
+              </div>
+              <div class="b6-badge" id="b6-bg2">PENDING<div class="shimmer-bar"><div class="shimmer-sweep" id="b6-shim-2"></div></div></div>
+            </div>
+
+            <div class="b6-row" id="b6-r3">
+              <div class="b6-row-left">
+                <div class="b6-check"><div class="b6-check-fill" id="b6-c3">&#10003;</div></div>
+                <div>
+                  <div class="b6-name">Live Section Headcount</div>
+                  <div class="b6-meta">Real-Time Class Lists</div>
+                </div>
+              </div>
+              <div class="b6-badge" id="b6-bg3">SYNCING<div class="shimmer-bar"><div class="shimmer-sweep" id="b6-shim-3"></div></div></div>
+            </div>
+
+            <div class="b6-row" id="b6-r4">
+              <div class="b6-row-left">
+                <div class="b6-check"><div class="b6-check-fill" id="b6-c4">&#10003;</div></div>
+                <div>
+                  <div class="b6-name">Department Roster Sheet</div>
+                  <div class="b6-meta">Instant Roster Visibility</div>
+                </div>
+              </div>
+              <div class="b6-badge" id="b6-bg4">QUEUED<div class="shimmer-bar"><div class="shimmer-sweep" id="b6-shim-4"></div></div></div>
+            </div>
+          </div>
+
+          <div id="b6-cta-bar">
+            <div id="b6-pending-tag">26 Pending Review &rarr;</div>
+            <div id="b6-approve-btn">Approve All</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const counterEl = document.getElementById("b6-counter-val");
+      const badge2 = document.getElementById("b6-bg2");
+      const badge3 = document.getElementById("b6-bg3");
+      const badge4 = document.getElementById("b6-bg4");
+      const pendingTag = document.getElementById("b6-pending-tag");
+      const approveBtn = document.getElementById("b6-approve-btn");
+
+      // Beat-locked macro camera tour (2.0x Pending/Approve -> whip UP 36->38/38 -> pan DOWN 4 rows -> 1.0x full card)
+      gsap.set("#b6-world", { scale: 2.0, x: -760, y: -560, transformOrigin: "50% 50%", filter: "blur(0px)" });
+      gsap.set("#b6-wm", { x: -228 });
+      gsap.set("#b6-c1", { opacity: 1 });
+      gsap.set(["#b6-c2", "#b6-c3", "#b6-c4"], { opacity: 0 });
+      counterEl.textContent = "36 / 38";
+
+      // 0.00 -> 1.90s: Subtle tension tighten on 26 Pending Review + Approve All (row 4 QUEUED peeks above)
+      tl.to("#b6-world", { scale: 2.06, duration: 1.88, ease: "power1.inOut" }, 0.0);
+
+      // 1.984s (20.160s global): Click recoil -> 0 Pending / Approved ✓
+      tl.to("#b6-approve-btn", { scale: 0.90, duration: 0.07, ease: "power3.in" }, 1.91);
+      tl.to("#b6-approve-btn", { scale: 1.0, duration: 0.26, ease: "back.out(1.4)" }, 1.984);
+      tl.call(function () {
+        approveBtn.textContent = "Approved ✓";
+        approveBtn.style.background = "#22d39a";
+        pendingTag.textContent = "0 Pending";
+        pendingTag.style.color = "#22d39a";
+      }, null, 1.984);
+
+      // 2.22 -> 2.52s: Fast vertical whip-pan UP (brief 120ms scaleY stretch + transient CSS blur(4px))
+      tl.to("#b6-world", { scale: 1.95, x: -1040, y: 560, duration: 0.30, ease: "power4.inOut" }, 2.22);
+      tl.to("#b6-wm", { x: -312, duration: 0.30, ease: "power4.inOut" }, 2.22);
+      tl.to("#b6-world", { scaleY: 2.08, filter: "blur(4px)", duration: 0.12, ease: "power2.out" }, 2.28);
+      tl.to("#b6-world", { scaleY: 1.95, filter: "blur(0px)", duration: 0.14, ease: "power2.in" }, 2.40);
+
+      // 2.50 -> 3.25s: Top-right counter counts 36/38 -> 38/38 ADMITTED + shimmer row 1
+      tl.fromTo("#b6-shim-1", { x: "-115%", opacity: 1 }, { x: "115%", opacity: 0.15, duration: 0.32, ease: "power2.inOut", immediateRender: false }, 2.54);
+      const counterState = { v: 36 };
+      tl.to(counterState, {
+        v: 38,
+        duration: 0.72,
+        ease: "power2.out",
+        onUpdate: function () {
+          counterEl.textContent = Math.round(counterState.v) + " / 38";
+        }
+      }, 2.50);
+      tl.to("#b6-counter-box", { scale: 1.08, duration: 0.12, ease: "power2.out" }, 3.16);
+      tl.to("#b6-counter-box", { scale: 1.0, duration: 0.26, ease: "back.out(1.4)" }, 3.28);
+
+      // 3.35 -> 3.72s: Pan DOWN to frame ONLY the 4-row table as rows 2-4 cascade approved with shimmer sweeps
+      tl.to("#b6-world", { scale: 1.24, x: 0, y: -35, duration: 0.37, ease: "power3.inOut" }, 3.35);
+      tl.to("#b6-wm", { x: 0, duration: 0.37, ease: "power3.inOut" }, 3.35);
+
+      tl.to("#b6-c2", { opacity: 1, duration: 0.14 }, 3.65);
+      tl.to("#b6-r2", { y: -4, duration: 0.10, ease: "power2.out" }, 3.65);
+      tl.to("#b6-r2", { y: 0, duration: 0.22, ease: "back.out(1.4)" }, 3.75);
+      tl.fromTo("#b6-shim-2", { x: "-115%", opacity: 1 }, { x: "115%", opacity: 0.15, duration: 0.32, ease: "power2.inOut", immediateRender: false }, 3.62);
+      tl.call(function () { badge2.textContent = "ADMITTED"; badge2.className = "b6-badge b6-badge-ok"; }, null, 3.65);
+
+      tl.to("#b6-c3", { opacity: 1, duration: 0.14 }, 3.95);
+      tl.to("#b6-r3", { y: -4, duration: 0.10, ease: "power2.out" }, 3.95);
+      tl.to("#b6-r3", { y: 0, duration: 0.22, ease: "back.out(1.4)" }, 4.05);
+      tl.fromTo("#b6-shim-3", { x: "-115%", opacity: 1 }, { x: "115%", opacity: 0.15, duration: 0.32, ease: "power2.inOut", immediateRender: false }, 3.92);
+      tl.call(function () { badge3.textContent = "38 / 38"; badge3.className = "b6-badge b6-badge-ok"; }, null, 3.95);
+
+      tl.to("#b6-c4", { opacity: 1, duration: 0.14 }, 4.25);
+      tl.to("#b6-r4", { y: -4, duration: 0.10, ease: "power2.out" }, 4.25);
+      tl.to("#b6-r4", { y: 0, duration: 0.22, ease: "back.out(1.4)" }, 4.35);
+      tl.fromTo("#b6-shim-4", { x: "-115%", opacity: 1 }, { x: "115%", opacity: 0.15, duration: 0.32, ease: "power2.inOut", immediateRender: false }, 4.22);
+      tl.call(function () { badge4.textContent = "UPDATED"; badge4.className = "b6-badge b6-badge-ok"; }, null, 4.25);
+
+      // 4.72 -> 5.18s: Zoom out to 1.0x revealing full 04 // PROFESSOR SIDE UI card before Beat 07
+      tl.to("#b6-world", { scale: 1.0, x: 0, y: 0, duration: 0.46, ease: "expo.out" }, 4.72);
+      tl.to("#b6-world", { scale: 1.024, duration: 0.72, ease: "power1.inOut" }, 5.18);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["beat-06-professor"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,12 @@
+---
+trigger: glob
+globs: "projects/**"
+---
+# Motion & Editing Craft Laws
+
+1. **Silky Deceleration & Guided Macro Camera**: Reserve hard `expo.out` snaps strictly for Act 1 manifesto polarity hits. Drive UI camera moves with silky long-tail deceleration (`power3.out` / `cubic-bezier(0.22, 1, 0.36, 1)` over `0.60–0.85s`, `power2.inOut` pans, soft `back.out(1.2)` UI snaps; ban limp `linear`/`sine`), continuous `1–2%` ambient camera breathing drift (zero dead-stop freezes), and soft diffused shadows/subtle radial vignette cushioning. Open UI beats tight (`1.7x–2.0x`), track active micro-interactions (light transient `filter: blur()` only, never `backdrop-filter`/SVG `<filter>`), and hold wide `1.0x` payoff reveals readable (`>= 0.6s`, 3–5 word subcopy, zero edge-clipped toggles/headlines).
+2. **Physical Transitions Over Naked Cuts**: Bridge adjacent beats via cobalt vertical scanline/caret wipes (`01`/`02` tag) on polarity flips, blue skeleton shimmer sweeps on UI state updates, or object-carry handoffs (anchor morph / slide-split metric reveals).
+3. **Editorial Depth, Real Pointer Cursor & Linux-Safe Icons**: Ban flat `#000000` voids—use `#0A1120` slate + grid/topo/radial depth (`mix-blend-mode: screen` on dark 3D plates). Reserve the 3D/brand anchor for hero moments; drive UI clicks/drags with a sharp pointer cursor (+ click ripple) and layer faint `~6%` parallax watermark type (`data-layout-allow-occlusion`), caliper brackets, and monospace tags behind UI cards. Use inline SVG icons only (never Unicode emoji like `🔒`, which render tofu `▯` on Linux Chromium). Wait for 3D heroes to clear landing zones before revealing text.
+4. **Hard Cut & Pacing Contrast**: Never hold one flat energy level for >5s (rapid `0.4–0.5s` hits -> smooth UI proof -> quiet `1.5–2s` breath -> musical drop climax). Never park a static QR card over the biggest musical drop.
+5. **Premium Tactile SFX Only (ZERO Whoosh Spam)**: Ban generic `whoosh`/`swish` SFX on camera pans and wipes—let music carry momentum. Layer only sparse tactile Foley (mechanical micro-clicks, toggle snaps, dry beats, single quiet breath tick before the drop) into a versioned mix (`final-mix-master-<ver>.wav`) mastered with headroom (`--ceiling 0.65`) so AAC muxing stays `<= -1.0 dBTP`.
+6. **Pre-Compute Gate**: Never run a full Colab master render before `audit-motion.py --source` passes (`0 FAIL`) and `STORYBOARD/lookcheck/` is visually verified.

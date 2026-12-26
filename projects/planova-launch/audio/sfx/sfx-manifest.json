@@ -1,0 +1,47 @@
+{
+  "earshot": "BASE ONLY",
+  "threads": 2,
+  "timeline": "Option B (f0 -> f1916, 31.933s @ 60fps)",
+  "sfx": [
+    {
+      "file": "tick_micro.wav",
+      "role": "micro-ticks (6 hat pulses + 2 pre-picks)",
+      "target_frames": [31, 71, 112, 151, 191, 231, 270, 309]
+    },
+    {
+      "file": "thud_rustle.wav",
+      "role": "riff1_E chaos zoom-out impact + deadline scatter",
+      "target_frames": [348, 388]
+    },
+    {
+      "file": "wiper_whoosh.wav",
+      "role": "polarity flip cobalt wiper swooshes (D1 & riff2_E)",
+      "target_frames": [427, 701]
+    },
+    {
+      "file": "ui_snap.wav",
+      "role": "dashboard resolve pops, toggle snap, wellness sliders",
+      "target_frames": [447, 465, 544, 567, 587, 623, 741, 780, 869, 888, 898, 917, 928]
+    },
+    {
+      "file": "click_apply.wav",
+      "role": "Assistant Apply button click pulse",
+      "target_frames": [690]
+    },
+    {
+      "file": "badge_ping.wav",
+      "role": "Focus Guard shield badge ping",
+      "target_frames": [820]
+    },
+    {
+      "file": "impact_bloom.wav",
+      "role": "vocal_drop orbital ring burst impact",
+      "target_frames": [1091]
+    },
+    {
+      "file": "logo_chime.wav",
+      "role": "orbital p logo burst shimmer",
+      "target_frames": [1600]
+    }
+  ]
+}

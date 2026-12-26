@@ -1,0 +1,118 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0a1120;
+      font-family: "Inter", sans-serif;
+      color: #f2f7fc;
+    }
+    /* Faint 8-12% Planova telemetry ghosted behind screen-blended 3D 'p' mark */
+    #b8-ghost-ui {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.10;
+    }
+    .b8-ghost-chip {
+      position: absolute;
+      border: 1.5px solid #8cc2ff;
+      border-radius: 16px;
+      padding: 16px 26px;
+      font-family: "JetBrains Mono", monospace;
+      color: #8cc2ff;
+    }
+    /* Right-half headline reveal strictly clear of 'p' bowl gliding left! ZERO QR! */
+    #b8-copy {
+      position: absolute;
+      left: 920px;
+      top: 50%;
+      width: 880px;
+      margin-top: -190px;
+      pointer-events: none;
+    }
+    #b8-brand {
+      font-size: 112px;
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+      color: #f2f7fc;
+    }
+    #b8-bridge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: #9fb0c9;
+      margin-top: 22px;
+      margin-bottom: 10px;
+    }
+    #b8-payoff {
+      font-size: 92px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+      color: #5aa2ff;
+    }
+    #b8-rule {
+      width: 240px;
+      height: 6px;
+      border-radius: 3px;
+      background: #5aa2ff;
+      margin-top: 28px;
+      transform-origin: 0% 50%;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat-08-climax" data-start="25.925" data-duration="2.715">
+    <div class="bg-dark-canvas"></div>
+    <svg class="topo-svg-layer" viewBox="0 0 1920 1080">
+      <ellipse cx="620" cy="540" rx="460" ry="340" fill="none" stroke="rgba(90,162,255,0.12)" stroke-width="1.5" />
+      <ellipse cx="620" cy="540" rx="700" ry="490" fill="none" stroke="rgba(56,189,248,0.08)" stroke-width="1.2" />
+    </svg>
+    <div class="studio-ticks"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+
+    <div id="b8-ghost-ui">
+      <div class="b8-ghost-chip" style="left:110px;top:110px;font-size:64px;font-weight:800;">25:00</div>
+      <div class="b8-ghost-chip" style="left:180px;bottom:140px;font-size:26px;font-weight:700;letter-spacing:0.12em;">AUTO-PLOTTED &middot; TUE / THU</div>
+      <div class="b8-ghost-chip" style="right:140px;top:120px;font-size:48px;font-weight:800;">38 / 38</div>
+      <div style="position:absolute;left:80px;top:360px;width:520px;height:180px;border:1.5px dashed rgba(140,194,255,0.65);border-radius:20px;"></div>
+      <div style="position:absolute;right:110px;bottom:120px;width:440px;height:130px;border:1.5px solid rgba(140,194,255,0.55);border-radius:20px;"></div>
+    </div>
+
+    <div class="cam-rig">
+      <div id="b8-world" class="cam-world">
+        <div id="b8-copy">
+          <div id="b8-brand">PLANOVA AI</div>
+          <div id="b8-bridge">TURNS TO</div>
+          <div id="b8-payoff">PLANADO NA.</div>
+          <div id="b8-rule"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(["#b8-brand", "#b8-bridge", "#b8-payoff"], { autoAlpha: 0, x: 52 });
+      gsap.set("#b8-rule", { scaleX: 0, autoAlpha: 0 });
+      gsap.set("#b8-world", { scale: 1.0 });
+      gsap.set("#b8-ghost-ui", { x: 24, scale: 1.02 });
+
+      // Subtle parallax drift on ghosted Planova UI telemetry behind 3D 'p' mark
+      tl.to("#b8-ghost-ui", { x: -24, scale: 1.0, duration: 2.71, ease: "power1.inOut" }, 0.0);
+
+      // Delayed reveal (v3.1 fix): 0.00 -> 1.05s keeps text completely clear while 'p' morphs & glides left-third!
+      tl.to("#b8-brand", { autoAlpha: 1, x: 0, duration: 0.36, ease: "power4.out" }, 1.05);
+      tl.to("#b8-bridge", { autoAlpha: 1, x: 0, duration: 0.30, ease: "power4.out" }, 1.13);
+      tl.to("#b8-payoff", { autoAlpha: 1, x: 0, duration: 0.38, ease: "power4.out" }, 1.20);
+      tl.to("#b8-rule", { autoAlpha: 1, scaleX: 1, duration: 0.42, ease: "expo.out" }, 1.26);
+      tl.to("#b8-world", { scale: 1.032, duration: 1.65, ease: "power1.inOut" }, 1.05);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["beat-08-climax"] = tl;
+    })();
+  </script>
+</template>

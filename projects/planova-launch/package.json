@@ -1,0 +1,13 @@
+{
+  "name": "planova-launch",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Planova AI launch film — HyperFrames Arc-Reactor HUD rebuild",
+  "scripts": {
+    "lint": "hyperframes lint --json",
+    "check": "hyperframes check --json"
+  },
+  "devDependencies": {
+    "hyperframes": "^0.10.74"
+  }
+}

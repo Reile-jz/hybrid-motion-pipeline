@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Planova AI v3.2 — Tactile Kinetic Precision</title>
+    <link rel="stylesheet" href="src/tokens.css" />
+    <style>
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0a1120;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+      }
+      .plate-video {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        mix-blend-mode: screen;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30.709"
+      data-width="1920"
+      data-height="1080"
+      data-fps="60"
+    >
+      <!-- Beat 01: Act 1 Manifesto Slap Hook (0.000 - 3.856s) -->
+      <div
+        id="host-beat-01-manifesto"
+        class="clip scene-host"
+        data-composition-id="beat-01-manifesto"
+        data-composition-src="compositions/beat-01-manifesto.html"
+        data-start="0"
+        data-duration="3.856"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+
+      <!-- Beat 02: Act 1 -> 2 studio backdrop & ADAPTIVE. under screen-blended Plate #1 (3.856 - 7.120s) -->
+      <div
+        id="host-beat-02-orb"
+        class="clip scene-host"
+        data-composition-id="beat-02-orb"
+        data-composition-src="compositions/beat-02-orb.html"
+        data-start="3.856"
+        data-duration="3.264"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2"
+      ></div>
+
+      <!-- Lane C Hero Plate #1: 3D Focus Core orb blended cleanly over #0A1120 studio (5.120 - 7.120s) -->
+      <video
+        id="plate1-orb"
+        class="clip plate-video"
+        src="media/plate1-orb.mp4"
+        data-start="5.12"
+        data-duration="2.0"
+        data-track-index="1"
+        muted
+        style="z-index: 3"
+      ></video>
+
+      <!-- Beat 03: Act 2 Schedule Calendar (7.120 - 11.680s) -->
+      <div
+        id="host-beat-03-schedule"
+        class="clip scene-host"
+        data-composition-id="beat-03-schedule"
+        data-composition-src="compositions/beat-03-schedule.html"
+        data-start="7.12"
+        data-duration="4.56"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 4"
+      ></div>
+
+      <!-- Beat 04: Act 2 Focus Studio (11.680 - 15.477s) -->
+      <div
+        id="host-beat-04-focus"
+        class="clip scene-host"
+        data-composition-id="beat-04-focus"
+        data-composition-src="compositions/beat-04-focus.html"
+        data-start="11.68"
+        data-duration="3.797"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 5"
+      ></div>
+
+      <!-- Beat 05: Act 2 Wellness Check (15.477 - 18.176s) -->
+      <div
+        id="host-beat-05-wellness"
+        class="clip scene-host"
+        data-composition-id="beat-05-wellness"
+        data-composition-src="compositions/beat-05-wellness.html"
+        data-start="15.477"
+        data-duration="2.699"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 6"
+      ></div>
+
+      <!-- Beat 06: Act 2 Professor Side UI (18.176 - 24.133s) -->
+      <div
+        id="host-beat-06-professor"
+        class="clip scene-host"
+        data-composition-id="beat-06-professor"
+        data-composition-src="compositions/beat-06-professor.html"
+        data-start="18.176"
+        data-duration="5.957"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 7"
+      ></div>
+
+      <!-- Beat 07: Act 3 The Breath (24.133 - 25.925s) -->
+      <div
+        id="host-beat-07-breath"
+        class="clip scene-host"
+        data-composition-id="beat-07-breath"
+        data-composition-src="compositions/beat-07-breath.html"
+        data-start="24.133"
+        data-duration="1.792"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 8"
+      ></div>
+
+      <!-- Beat 08: Act 3 Climax studio + ghosted UI + headline under screen-blended Plate #2 (25.925 - 28.640s, ZERO QR) -->
+      <div
+        id="host-beat-08-climax"
+        class="clip scene-host"
+        data-composition-id="beat-08-climax"
+        data-composition-src="compositions/beat-08-climax.html"
+        data-start="25.925"
+        data-duration="2.715"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 9"
+      ></div>
+
+      <!-- Lane C Hero Plate #2: 3D Core morphs into Planova 'p' & glides left (25.925 - 28.640s, 66f @ 24fps) -->
+      <video
+        id="plate2-morph"
+        class="clip plate-video"
+        src="media/plate2-morph.mp4"
+        data-start="25.925"
+        data-duration="2.715"
+        data-track-index="1"
+        muted
+        style="z-index: 10"
+      ></video>
+
+      <!-- Beat 09: Act 3 Clean Resolve & Scannable QR (28.640 - 30.709s) -->
+      <div
+        id="host-beat-09-resolve"
+        class="clip scene-host"
+        data-composition-id="beat-09-resolve"
+        data-composition-src="compositions/beat-09-resolve.html"
+        data-start="28.64"
+        data-duration="2.069"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 11"
+      ></div>
+
+      <!-- Track 2: Persistent Focus Core ● baton across all Lane A beats -->
+      <div
+        id="host-focus-anchor"
+        class="clip scene-host"
+        data-composition-id="focus-anchor"
+        data-composition-src="compositions/focus-anchor.html"
+        data-start="0"
+        data-duration="30.709"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 20"
+      ></div>
+    </div>
+
+    <script src="vendor/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const mainTl = gsap.timeline({ paused: true });
+      // Start #plate1-orb mid-pullback matching beat-02's earlier 4.85s zoom-out
+      gsap.set("#plate1-orb", { transformOrigin: "50% 50%", scale: 1.32, x: -340, y: -10, opacity: 1 });
+      mainTl.to("#plate1-orb", { scale: 1.0, x: 0, y: 0, duration: 0.32, ease: "expo.out" }, 5.12);
+      // Crisp kinetic scale punch on riff1_slam (5.797s)
+      mainTl.to("#plate1-orb", { scale: 1.07, duration: 0.10, ease: "power2.out" }, 5.797);
+      mainTl.to("#plate1-orb", { scale: 1.0, duration: 0.28, ease: "back.out(1.4)" }, 5.90);
+      // Clean fade behind Beat 02 -> 03 cobalt scanline wipe (6.95 -> 7.09s)
+      mainTl.to("#plate1-orb", { opacity: 0, duration: 0.14, ease: "power2.in" }, 6.95);
+      window.__timelines["main"] = mainTl;
+    </script>
+  </body>
+</html>
