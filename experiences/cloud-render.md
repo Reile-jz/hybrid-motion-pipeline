@@ -45,10 +45,10 @@
 - **Fix:** Fell back to `-Compute t4`; Blender 5.1.2 (`377 MB`) downloaded in `1s` (`34s` with extract) and rendered Cycles `OPTIX` on `Tesla T4` (`12` frames @ `960x540`, `32` samples + OIDN in `153s`).
 - **Rule:** When L4 returns HTTP 503, fall back cleanly to `-Compute t4` rather than looping on L4; never fall back to CPU for Cycles.
 
-## Blender Cycles GPU Denoiser Speed Rule (OPTIX vs CPU OIDN)
-- **Context:** `scene.cycles.denoiser = 'OPENIMAGEDENOISE'` runs on Colab's 2 vCPUs and adds heavy per-frame overhead on GPU renders.
-- **Fix:** Use `scene.cycles.denoiser = 'OPTIX'` (GPU), `scene.cycles.use_adaptive_sampling = True`, and `scene.cycles.max_bounces = 4`.
-- **Rule:** Always denoise Cycles GPU renders with `OPTIX` on Colab L4/T4; `colab-render.ps1` warns if `OPENIMAGEDENOISE` is detected.
+## Blender Cycles GPU Denoiser Rule on Colab (OPTIX Compute + Denoising OFF)
+- **Context:** Colab GPU containers lack `/usr/share/nvidia/nvoptix.bin` (breaking `scene.cycles.denoiser = 'OPTIX'`), and `OPENIMAGEDENOISE` runs on Colab's 2 vCPUs with heavy per-frame overhead.
+- **Fix:** Keep Cycles compute backend on `OPTIX` (with `CUDA` fallback), set `scene.cycles.use_denoising = False`, `scene.cycles.samples = 64`, `scene.cycles.use_adaptive_sampling = True`, and `scene.cycles.max_bounces = 4`.
+- **Rule:** Never enable `OPTIX` denoising or `OPENIMAGEDENOISE` on Colab; `colab-render.ps1` warns if either is detected.
 
 ## Colab Headless Chromium Locks Three.js WebGL to Software (SwiftShader / llvmpipe)
 - **Context:** On Colab Tesla T4 with `chrome-headless-shell` 158, both Vulkan (`ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)`) and EGL (`ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)`) fell back to CPU software rasterization.

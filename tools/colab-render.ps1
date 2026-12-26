@@ -110,8 +110,13 @@ $ColabGpuFlag = switch ($EffectiveCompute) {
 
 if ($EffectiveRenderer -eq "blender" -and $EffectiveCompute -ne "cpu" -and $RelBlenderScript) {
   $BlenderCheckPath = Join-Path $ProjDir ($RelBlenderScript.Replace('/', '\'))
-  if ((Test-Path $BlenderCheckPath) -and (Select-String -Path $BlenderCheckPath -Pattern 'OPENIMAGEDENOISE' -Quiet -ErrorAction SilentlyContinue)) {
-    Write-Output "WARN: Blender GPU script ($RelBlenderScript) sets OPENIMAGEDENOISE instead of OPTIX (CPU denoiser is slow on 2-vCPU Colab)."
+  if (Test-Path $BlenderCheckPath) {
+    if (Select-String -Path $BlenderCheckPath -Pattern 'OPENIMAGEDENOISE' -Quiet -ErrorAction SilentlyContinue) {
+      Write-Output "WARN: Blender GPU script ($RelBlenderScript) sets OPENIMAGEDENOISE (slow on 2-vCPU Colab). Prefer use_denoising = False + 64 adaptive GPU samples."
+    }
+    if (Select-String -Path $BlenderCheckPath -Pattern 'use_denoising\s*=\s*True|denoiser\s*=\s*[''"]OPTIX[''"]' -Quiet -ErrorAction SilentlyContinue) {
+      Write-Output "WARN: Blender GPU script ($RelBlenderScript) enables denoising/OPTIX denoiser (Colab lacks /usr/share/nvidia/nvoptix.bin). Prefer use_denoising = False + 64 adaptive GPU samples."
+    }
   }
 }
 

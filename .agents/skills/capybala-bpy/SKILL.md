@@ -10,10 +10,10 @@ Distilled English skill for Lane C (Blender 5.1.2 headless on Colab L4/T4 GPU; *
 ## Hard Execution Rules
 - **Engine:** Always `scene.render.engine = 'CYCLES'`. **Never** use EEVEE headless.
 - **Backend:** Prefer `OPTIX` with `CUDA` fallback; enable GPU device(s) in `bpy.context.preferences.addons['cycles'].preferences`; set `scene.cycles.device = 'GPU'`.
-- **Denoiser & Speed:** Always set:
+- **Denoiser & Speed:** Always set (Colab GPU containers lack `/usr/share/nvidia/nvoptix.bin` for `OPTIX` denoising, and CPU `OPENIMAGEDENOISE` is slow on 2-vCPU Colab):
   ```python
-  scene.cycles.denoiser = "OPTIX"  # GPU — NEVER CPU OPENIMAGEDENOISE on 2-vCPU Colab
-  scene.cycles.use_denoising = True
+  scene.cycles.use_denoising = False
+  scene.cycles.samples = 64
   scene.cycles.use_adaptive_sampling = True
   scene.cycles.max_bounces = 4
   ```
@@ -46,8 +46,8 @@ for backend in ("OPTIX", "CUDA"):
         break
 scene.cycles.device = "GPU"
 scene.cycles.use_adaptive_sampling = True
-scene.cycles.use_denoising = True
-scene.cycles.denoiser = "OPTIX"
+scene.cycles.use_denoising = False
+scene.cycles.samples = 64
 scene.cycles.max_bounces = 4
 ```
 
@@ -64,7 +64,7 @@ scene.cycles.max_bounces = 4
 
 ## Preview vs Final Plate Settings
 - **Step 1.5b Lookcheck Still:** `960x540`, `16` samples, PNG into `projects/<slug>/STORYBOARD/lookcheck/`.
-- **Hero Plate Master:** `1920x1080` (or plate crop), `24` or `30` fps, `32–64` samples with `OPTIX` denoiser + `use_adaptive_sampling = True`, RGBA PNG sequence (`plates.tar.gz`) or H.264 MP4 (`yuv420p`) for compositing in HyperFrames.
+- **Hero Plate Master:** `1920x1080` (or plate crop), `24` or `30` fps, `64` adaptive GPU samples with `use_denoising = False` (`OPTIX` compute backend, `use_adaptive_sampling = True`), RGBA PNG sequence (`plates.tar.gz`) or H.264 MP4 (`yuv420p`) for compositing in HyperFrames.
 
 ## Geometry & Render QA Checklist
 - Print active Cycles backend and GPU device name(s) to stdout.
